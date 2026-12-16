@@ -33,7 +33,11 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 
 ## 🐾 Conheça os JeMPuffs
 
-Cada ovo guarda uma surpresa! Atualmente, existem dez criaturas que podem nascer:
+Cada ovo guarda uma surpresa! Atualmente, existem dez criaturas que podem nascer.
+
+![Galeria das dez criaturas do JeMPuff: Brisa, Pudim, Ômega, Nuvem, Tofu, Coral, Lume, Musgo, Brasa e Mochi](docs/images/jempuff-criaturas.png)
+
+*Prévia das criaturas renderizadas a partir dos desenhos originais do jogo, em seu estado de humor normal.*
 
 | | | |
 | --- | --- | --- |
@@ -104,6 +108,9 @@ Não é necessário executar `npm install` ou realizar um build. Para testar o S
 
 ```text
 jempuff/
+├── docs/
+│   └── images/
+│       └── jempuff-criaturas.png
 ├── icons/
 │   ├── apple-touch-icon.png
 │   ├── icon-192.png
