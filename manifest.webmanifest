@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Meu bichinho",
-  "short_name": "Bichinho",
+  "name": "JeMPuff",
+  "short_name": "JeMPuff",
   "description": "Cuide de um bichinho ilustrado sorteado no ovo. Funciona sem internet depois da primeira visita.",
   "lang": "pt-BR",
   "start_url": "./",
