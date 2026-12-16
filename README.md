@@ -6,7 +6,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-brightgreen)
+![Status](<https://img.shields.io/badge/status-em%20desenvolvimento-brightgreen>)
 
 **JeMPuff** é um jogo casual de bichinho virtual inspirado nos clássicos pets digitais. Choque um ovo misterioso, descubra seu novo companheiro e cuide dele ao longo do dia.
 
@@ -31,7 +31,7 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Interface adaptada para dispositivos móveis.
 - Instalação como PWA e funcionamento offline após o carregamento e armazenamento inicial dos recursos.
 
-## 🐾 Conheça os JeMPuffs
+## 🐾 Conheça os Puffs
 
 Cada ovo guarda uma surpresa! Atualmente, existem dez criaturas que podem nascer.
 
@@ -39,17 +39,10 @@ Cada ovo guarda uma surpresa! Atualmente, existem dez criaturas que podem nascer
 
 *Prévia das criaturas renderizadas a partir dos desenhos originais do jogo, em seu estado de humor normal.*
 
-| | | |
-| --- | --- | --- |
-| 🌿 Brisa | 🍮 Pudim | 💜 Ômega |
-| ☁️ Nuvem | 🧀 Tofu | 🪸 Coral |
-| 💧 Lume | 🍃 Musgo | 🔥 Brasa |
-| 🍡 Mochi | | |
-
 ## 🕹️ Como jogar
 
 1. Escolha o nível de dificuldade.
-2. Choque o ovo e descubra sua criatura.
+2. Choque o ovo e descubra seu puff.
 3. Alimente, brinque e mantenha seu companheiro limpo.
 4. Acompanhe seus indicadores e volte regularmente para cuidar dele.
 
@@ -57,11 +50,11 @@ Se as necessidades forem negligenciadas, a saúde poderá diminuir até que a cr
 
 ### Níveis de dificuldade
 
-| Modo | Frequência de cuidado sugerida |
-| --- | --- |
-| 🟢 Fácil | A cada 8 horas |
-| 🟡 Normal | A cada 4 horas |
-| 🔴 Difícil | A cada 2 horas |
+| Modo        | Frequência de cuidado sugerida |
+| ----------- | ------------------------------- |
+| 🟢 Fácil   | A cada 8 horas                  |
+| 🟡 Normal   | A cada 4 horas                  |
+| 🔴 Difícil | A cada 2 horas                  |
 
 Esses intervalos são orientativos. O estado da criatura também depende dos indicadores atuais e dos cuidados anteriores.
 
