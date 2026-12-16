@@ -103,6 +103,24 @@ button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
   .particula{display:none!important}
   .ovo.chocando .trinca{stroke-dashoffset:0}
 }
+.memoria-fundo{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(12,10,24,.55);backdrop-filter:blur(3px)}
+.memoria-fundo[hidden]{display:none}
+.memoria{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;animation:entrar .3s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes entrar{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.memoria h2{font-size:1.2rem;margin:4px 0 6px}
+.niveis{display:grid;gap:8px;margin:14px 0}
+.nivel{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px 14px}
+.nivel span{font-size:.8rem;color:var(--muted);font-weight:400}
+.placar{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:10px 0;font-variant-numeric:tabular-nums}
+.grade{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px;max-height:50vh;overflow:auto;padding:4px;margin-bottom:12px}
+.carta{position:relative;aspect-ratio:1;width:100%;padding:0;background:transparent;perspective:600px}
+.cara{position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,.7,.4,1)}
+.cara.verso{background:var(--bar) radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px) 0 0/10px 10px;border:1px solid var(--line)}
+.cara.frente{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.cara.frente svg{width:62%;height:62%}
+.carta.virada .verso{transform:rotateY(180deg)}
+.carta.virada .frente{transform:rotateY(0)}
+.carta.certa .frente{box-shadow:inset 0 0 0 2px var(--bar);opacity:.7}
 </style>
 </head>
 <body>
@@ -118,6 +136,11 @@ button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
     <div class="instalacao" id="instalacao" hidden></div>
   </section>
 </main>
+<div class="memoria-fundo" id="memoria-fundo" hidden>
+  <div class="memoria" role="dialog" aria-modal="true" aria-labelledby="memoria-titulo">
+    <div id="memoria-corpo"></div>
+  </div>
+</div>
 <script>
 const CHAVE = 'bichinho.v1';
 const $ = id => document.getElementById(id);
@@ -398,7 +421,7 @@ function montar(modo) {
     <button id="reiniciar" class="secundario">Recomeçar</button>
     <button id="novo" hidden>Chocar novo ovo</button>`;
   $('a-alimentar').onclick = () => acao('alimentar');
-  $('a-brincar').onclick = () => acao('brincar');
+  $('a-brincar').onclick = () => abrirMemoria();
   $('a-limpar').onclick = () => acao('limpar');
   $('reiniciar').onclick = reiniciar;
   $('novo').onclick = recomecar;
@@ -451,6 +474,151 @@ setInterval(() => { avancar(); render(); }, 1000);
 setInterval(salvar, 10000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { avancar(); salvar(); } });
 window.addEventListener('pagehide', () => { avancar(); salvar(); });
+
+// ---------- jogo da memória (ação brincar) ----------
+const NIVEIS_MEMORIA = {
+  facil:   { nome: 'Fácil',   pares: 5,  colunas: 5, limite: Infinity, regra: '10 cartas · sem limite de erros' },
+  medio:   { nome: 'Médio',   pares: 15, colunas: 6, limite: 10,       regra: '30 cartas · limite de 10 erros' },
+  dificil: { nome: 'Difícil', pares: 25, colunas: 5, limite: 5,        regra: '50 cartas · limite de 5 erros' }
+};
+const NIVEL_POR_DIFICULDADE = { facil: 'facil', normal: 'medio', dificil: 'dificil' };
+
+const FORMAS_MEMORIA = {
+  circulo:   '<circle cx="50" cy="50" r="32"/>',
+  quadrado:  '<rect x="20" y="20" width="60" height="60" rx="14"/>',
+  triangulo: '<polygon points="50,16 84,80 16,80"/>',
+  losango:   '<polygon points="50,12 88,50 50,88 12,50"/>',
+  estrela:   '<polygon points="50,10 61,38 91,40 68,59 76,88 50,72 24,88 32,59 9,40 39,38"/>'
+};
+const CORES_MEMORIA = ['#ff6b9a', '#7c5cff', '#1fb58f', '#f5a524', '#38bdf8'];
+const TODOS_SIMBOLOS = Object.keys(FORMAS_MEMORIA).flatMap(forma =>
+  CORES_MEMORIA.map(cor => ({ forma, cor, chave: forma + '-' + cor })));
+
+let memoria = null;           // partida atual
+let memoriaView = 'jogo';  // 'jogo' | 'fim'
+
+function embaralhar(lista) {
+  const a = lista.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function abrirMemoria() {
+  $('memoria-fundo').hidden = false;
+  iniciarMemoria(NIVEL_POR_DIFICULDADE[estado.dificuldade || 'normal']);
+}
+
+function fecharMemoria() {
+  $('memoria-fundo').hidden = true;
+  memoria = null;
+}
+
+function iniciarMemoria(nivel) {
+  const cfg = NIVEIS_MEMORIA[nivel];
+  const sorteio = embaralhar(TODOS_SIMBOLOS).slice(0, cfg.pares);
+  const cartas = embaralhar(sorteio.flatMap(s => [s, s])).map(s => ({ ...s, virada: false, certa: false }));
+  memoria = { nivel, cfg, cartas, abertas: [], erros: 0, pares: 0, travado: false, fim: null };
+  memoriaView = 'jogo';
+  desenharMemoria();
+}
+
+function encerrarMemoria(resultado) {
+  memoria.fim = resultado;
+  memoriaView = 'fim';
+  setTimeout(desenharMemoria, 600);
+}
+
+function simboloSVG(c) {
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${c.cor}">${FORMAS_MEMORIA[c.forma]}</g></svg>`;
+}
+
+function atualizarPlacar() {
+  const p = $('memoria-corpo').querySelector('.placar');
+  if (!p || !memoria) return;
+  const erros = memoria.cfg.limite === Infinity ? `${memoria.erros}` : `${memoria.erros} / ${memoria.cfg.limite}`;
+  p.innerHTML = `<span>Erros: ${erros}</span><span>Pares: ${memoria.pares} / ${memoria.cfg.pares}</span>`;
+}
+
+function atualizarCarta(i) {
+  const el = $('memoria-corpo').querySelector(`[data-carta="${i}"]`);
+  const c = memoria && memoria.cartas[i];
+  if (!el || !c) return;
+  el.classList.toggle('virada', c.virada || c.certa);
+  el.classList.toggle('certa', c.certa);
+}
+
+function desenharMemoria() {
+  const corpo = $('memoria-corpo');
+  if (memoriaView === 'jogo') {
+    const m = memoria;
+    corpo.innerHTML = `
+      <h2 id="memoria-titulo">Memória · ${m.cfg.nome}</h2>
+      <p class="descricao">${m.cfg.regra}</p>
+      <div class="placar"></div>
+      <div class="grade" style="--cols:${m.cfg.colunas}">${m.cartas.map((c, i) =>
+        `<button class="carta" data-carta="${i}" aria-label="Carta ${i + 1}"><span class="cara verso"></span><span class="cara frente">${simboloSVG(c)}</span></button>`).join('')}</div>
+      <button class="secundario" data-acao="sair">Sair sem brincar</button>`;
+    atualizarPlacar();
+  } else {
+    corpo.innerHTML = memoria.fim === 'venceu'
+      ? `<h2 id="memoria-titulo">Brincaram juntos!</h2><p class="descricao">Ele se divertiu muito.</p><button data-acao="continuar">Continuar</button>`
+      : `<h2 id="memoria-titulo">Fim de jogo</h2><p class="descricao">Erros demais. Ele não quis brincar dessa vez.</p><button data-acao="tentar">Tentar de novo</button><button class="secundario" data-acao="fechar">Voltar ao bichinho</button>`;
+  }
+}
+
+function virarCarta(i) {
+  const m = memoria;
+  if (!m || m.travado || m.fim) return;
+  const c = m.cartas[i];
+  if (c.virada || c.certa) return;
+  c.virada = true;
+  m.abertas.push(i);
+  atualizarCarta(i);
+  if (m.abertas.length < 2) return;
+
+  m.travado = true;
+  const abertas = m.abertas;
+  m.abertas = [];
+  const [a, b] = abertas.map(k => m.cartas[k]);
+
+  if (a.chave === b.chave) {
+    a.certa = b.certa = true;
+    m.pares++;
+    abertas.forEach(k => atualizarCarta(k));
+    atualizarPlacar();
+    m.travado = false;
+    if (m.pares === m.cfg.pares) encerrarMemoria('venceu');
+    return;
+  }
+
+  m.erros++;
+  atualizarPlacar();
+  setTimeout(() => {
+    a.virada = b.virada = false;
+    abertas.forEach(k => atualizarCarta(k));
+    m.travado = false;
+    if (m.cfg.limite !== Infinity && m.erros >= m.cfg.limite) encerrarMemoria('perdeu');
+  }, 900);
+}
+
+$('memoria-corpo').addEventListener('click', ev => {
+  const alvo = ev.target;
+  const carta = alvo.closest('[data-carta]');
+  if (carta) { virarCarta(Number(carta.dataset.carta)); return; }
+  const botao = alvo.closest('[data-acao]');
+  if (!botao) return;
+  switch (botao.dataset.acao) {
+    case 'fechar': case 'sair': fecharMemoria(); break;
+    case 'continuar': fecharMemoria(); acao('brincar'); break;
+    case 'tentar': iniciarMemoria(memoria.nivel); break;
+  }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && !$('memoria-fundo').hidden) fecharMemoria();
+});
 
 // ---------- PWA ----------
 if ('serviceWorker' in navigator) {

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JeMPuff</title>
+<meta name="theme-color" content="#f6f4ff">
+<meta name="application-name" content="JeMPuff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JeMPuff">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f4ff;--card:#ffffff;--ink:#1d1b2e;--muted:#6b6880;--line:#e6e2f5;
+  --bar:#7c5cff;--btn:#1d1b2e;--btn-ink:#ffffff;--alerta:#c2410c;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15131f;--card:#201d2e;--ink:#f2f0fa;--muted:#a6a2bd;--line:#34304a;
+    --bar:#a58bff;--btn:#f2f0fa;--btn-ink:#15131f;--alerta:#fb923c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15131f;--card:#201d2e;--ink:#f2f0fa;--muted:#a6a2bd;--line:#34304a;
+  --bar:#a58bff;--btn:#f2f0fa;--btn-ink:#15131f;--alerta:#fb923c;
+  color-scheme:dark;
+}
+*{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:420px;margin:0 auto;padding:16px}
+h1{font-size:1rem;font-weight:600;color:var(--muted);margin:4px 0 12px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;text-align:center}
+.palco{height:210px;display:flex;align-items:center;justify-content:center}
+.bicho{width:190px;height:190px;max-width:70vw;max-height:70vw;animation:flutuar 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.bicho.doente,.bicho.triste{animation-duration:3.6s}
+.bicho.morto{animation:none;filter:grayscale(1);opacity:.6}
+.ovo{animation:balancar 1.4s ease-in-out infinite}
+.ovo.chocando{animation:tremer .18s linear infinite}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes balancar{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+.nome{font-size:1.4rem;font-weight:700;margin:6px 0 2px}
+.status{color:var(--muted);font-size:.95rem;min-height:1.4em}
+.stats{display:grid;gap:10px;margin:18px 0;text-align:left}
+.stat{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:10px;font-size:.9rem}
+.stat span:last-child{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.barra{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--bar);border-radius:99px;transition:width .5s}
+button{font:inherit;border:0;border-radius:14px;padding:12px 8px;background:var(--btn);color:var(--btn-ink);cursor:pointer;font-weight:600;width:100%}
+button:disabled{opacity:.4;cursor:not-allowed}
+button[hidden]{display:none}
+.acoes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.secundario{margin-top:12px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;font-size:.85rem}
+.rodape{margin-top:14px;font-size:.8rem;color:var(--muted)}
+.instalacao{margin-top:14px;font-size:.85rem;color:var(--muted);line-height:1.4}
+.instalacao[hidden]{display:none}
+.instalacao p{margin:0}
+.dificuldades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.opcao{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;font-size:.9rem;padding:10px 6px}
+.opcao[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.opcao:disabled{opacity:.4}
+.descricao{margin:0 0 14px;font-size:.85rem;color:var(--muted);min-height:2.6em}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1}
+button{transition:transform .12s ease}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
+.palco{position:relative}
+.palco::before{content:'';position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bar) 22%,transparent),transparent);pointer-events:none}
+.palco .bicho{position:relative;z-index:1}
+.corpo{transform-box:fill-box;transform-origin:50% 100%;animation:respirar 3.2s ease-in-out infinite}
+.piscar{transform-box:fill-box;transform-origin:50% 50%;animation:piscar 4.6s infinite}
+.bicho.morto .corpo,.bicho.morto .piscar{animation:none}
+.bicho.reage-comer .corpo{animation:comer .7s ease-out}
+.bicho.reage-brincar .corpo{animation:pular .8s cubic-bezier(.3,.7,.4,1)}
+.bicho.reage-limpar .corpo{animation:sacudir .6s ease-in-out}
+.bicho.reage-nascer .corpo{animation:surgir .7s cubic-bezier(.2,.9,.3,1.25)}
+.trinca{stroke-dasharray:1;stroke-dashoffset:1}
+.ovo.chocando .trinca{animation:trincar .9s ease-out forwards}
+.particula{position:absolute;z-index:2;pointer-events:none;animation:voar 1.2s ease-out forwards}
+.particula.alimentar{width:7px;height:7px;border-radius:2px;background:#e9a23b}
+.particula.limpar{width:12px;height:12px;border-radius:50%;border:2px solid #7dd3fc;background:rgba(125,211,252,.25)}
+.particula.brincar{color:#ffd166;font-size:16px;line-height:1}
+@keyframes respirar{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
+@keyframes piscar{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes comer{0%{transform:scale(1,1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.97,1.05)}100%{transform:scale(1,1)}}
+@keyframes pular{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(0) scale(1.1,.9)}55%{transform:translateY(-22px) scale(.95,1.06)}85%{transform:translateY(0) scale(1.06,.94)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes sacudir{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes surgir{0%{transform:scale(.2)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes trincar{to{stroke-dashoffset:0}}
+@keyframes voar{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .particula{display:none!important}
+  .ovo.chocando .trinca{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>JeMPuff</h1>
+  <section class="card">
+    <div class="palco" id="palco"></div>
+    <div class="nome" id="nome"></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="stats" id="stats"></div>
+    <div id="controles"></div>
+    <div class="rodape" id="rodape"></div>
+    <div class="instalacao" id="instalacao" hidden></div>
+  </section>
+</main>
+<script>
+const CHAVE = 'bichinho.v1';
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 100) => Math.min(b, Math.max(a, v));
+
+const ESPECIES = [
+  { nome: 'Brisa', forma: 'gota',     cores: ['#7ff0c8', '#1f9e78'], acc: 'folha' },
+  { nome: 'Pudim', forma: 'bolha',    cores: ['#ffd29a', '#e9793a'], acc: 'orelhas' },
+  { nome: 'Ômega', forma: 'squircle', cores: ['#b9a6ff', '#5b4bd6'], acc: 'antena' },
+  { nome: 'Nuvem', forma: 'nuvem',    cores: ['#d4efff', '#4a94dc'], acc: 'nenhum' },
+  { nome: 'Tofu',  forma: 'alto',     cores: ['#fff4b8', '#e0b02e'], acc: 'chifres' },
+  { nome: 'Coral', forma: 'bolha',    cores: ['#ffc2d1', '#e0517a'], acc: 'chifres' },
+  { nome: 'Lume',  forma: 'alto',     cores: ['#9ff5f5', '#1a9fae'], acc: 'antena' },
+  { nome: 'Musgo', forma: 'squircle', cores: ['#d4f5a6', '#5f9e32'], acc: 'folha' },
+  { nome: 'Brasa', forma: 'gota',     cores: ['#ffbf8a', '#d9482b'], acc: 'chifres' },
+  { nome: 'Mochi', forma: 'bolha',    cores: ['#ffffff', '#bfaef2'], acc: 'orelhas' }
+];
+
+const FORMAS = {
+  bolha:    'M100 38C150 38 172 76 170 116C168 160 136 172 100 172C64 172 32 160 30 116C28 76 50 38 100 38Z',
+  alto:     'M100 30C138 30 156 70 156 118C156 160 132 176 100 176C68 176 44 160 44 118C44 70 62 30 100 30Z',
+  squircle: 'M100 36C158 36 166 46 166 110C166 166 156 174 100 174C44 174 34 166 34 110C34 46 42 36 100 36Z',
+  gota:     'M100 26C128 62 170 92 170 130C170 158 138 176 100 176C62 176 30 158 30 130C30 92 72 62 100 26Z',
+  nuvem:    'M52 150C28 150 26 118 50 114C44 84 74 70 92 86C104 62 144 66 150 96C176 96 180 128 160 140C170 156 150 170 132 162C122 176 66 176 52 150Z'
+};
+
+const HUMOR = {
+  normal:  { rotulo: 'tranquilo', frase: 'Tranquilo e curioso.' },
+  feliz:   { rotulo: 'feliz',     frase: 'Está radiante!' },
+  faminto: { rotulo: 'com fome',  frase: 'Está com fome. Hora de comer.' },
+  triste:  { rotulo: 'entediado', frase: 'Está entediado. Quer brincar?' },
+  doente:  { rotulo: 'doente',    frase: 'Não está bem. Cuide dele já.' },
+  morto:   { rotulo: 'partiu',    frase: 'Ele não resistiu.' }
+};
+
+const DIFICULDADES = {
+  facil:   { nome: 'Fácil',   desc: 'Dá para passar até 8 horas sem cuidar dele.', decaimento: 0.6, efeito: 1.3, recuperacao: 1.5, dano: 0.5 },
+  normal:  { nome: 'Normal',  desc: 'Uma visita a cada 4 horas mantém ele bem.',   decaimento: 1,   efeito: 1,   recuperacao: 1,   dano: 1 },
+  dificil: { nome: 'Difícil', desc: 'Ele precisa de você a cada 2 horas.',         decaimento: 2.2, efeito: 0.8, recuperacao: 0.5, dano: 2.5 }
+};
+
+const OVO_SVG = `<svg class="bicho ovo" viewBox="0 0 200 200" role="img" aria-label="Ovo">
+<defs>
+<linearGradient id="gov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#eedcb4"/></linearGradient>
+<pattern id="pontos-ovo" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.6" fill="#b8924f" opacity=".35"/><circle cx="12" cy="12" r="1.1" fill="#b8924f" opacity=".25"/></pattern>
+<path id="casca" d="M100 26C140 26 162 98 162 130C162 162 134 178 100 178C66 178 38 162 38 130C38 98 60 26 100 26Z"/>
+</defs>
+<ellipse cx="100" cy="180" rx="44" ry="7" fill="rgba(0,0,0,.18)"/>
+<use href="#casca" fill="url(#gov)"/>
+<use href="#casca" fill="url(#pontos-ovo)"/>
+<circle cx="78" cy="110" r="8" fill="#e2cd98"/><circle cx="124" cy="134" r="11" fill="#e2cd98"/><circle cx="116" cy="82" r="6" fill="#e2cd98"/>
+<path class="trinca" pathLength="1" d="M96 92l9 10-7 9 8 10-4 11" stroke="#8a6d3b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+
+// ---------- persistência ----------
+let persiste = true;
+try { localStorage.setItem('teste', '1'); localStorage.removeItem('teste'); } catch (e) { persiste = false; }
+
+function carregar() {
+  if (!persiste) return null;
+  try {
+    const obj = JSON.parse(localStorage.getItem(CHAVE));
+    return obj && typeof obj.ultimo === 'number' ? obj : null;
+  } catch (e) { return null; }
+}
+function salvar() {
+  if (!persiste) return;
+  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {}
+}
+
+// ---------- regras do jogo ----------
+let estado;
+
+function novoBicho(dificuldade) {
+  return {
+    ovo: false, dificuldade, especie: Math.floor(Math.random() * ESPECIES.length), vivo: true,
+    idade: 0, fome: 80, alegria: 80, limpeza: 80, saude: 100, ultimo: Date.now()
+  };
+}
+
+// Aplica o tempo decorrido desde a última atualização (ao vivo ou ao reabrir a página)
+function avancar() {
+  const agora = Date.now();
+  const dt = Math.max(0, (agora - estado.ultimo) / 60000);
+  estado.ultimo = agora;
+  if (estado.ovo || !estado.vivo) return;
+  const d = DIFICULDADES[estado.dificuldade] || DIFICULDADES.normal;
+  const s = estado;
+  s.idade += dt;
+  s.fome = clamp(s.fome - dt * 0.2 * d.decaimento);
+  s.alegria = clamp(s.alegria - dt * 0.16 * d.decaimento);
+  s.limpeza = clamp(s.limpeza - dt * 0.12 * d.decaimento);
+  const precisaCuidado = Math.min(s.fome, s.alegria, s.limpeza) < 20;
+  s.saude = clamp(s.saude + (precisaCuidado ? -dt * 0.4 * d.dano : dt * 0.25 * d.recuperacao));
+  if (s.saude <= 0) { s.saude = 0; s.vivo = false; }
+}
+
+function acao(tipo) {
+  avancar();
+  if (!estado.vivo) return;
+  const s = estado;
+  const e = (DIFICULDADES[s.dificuldade] || DIFICULDADES.normal).efeito;
+  if (tipo === 'alimentar') { s.fome = clamp(s.fome + 40 * e); s.limpeza = clamp(s.limpeza - 5); }
+  if (tipo === 'brincar')   { s.alegria = clamp(s.alegria + 40 * e); s.fome = clamp(s.fome - 8); }
+  if (tipo === 'limpar')    { s.limpeza = clamp(s.limpeza + 60 * e); }
+  salvar();
+  render();
+  reagir({ alimentar: "comer", brincar: "brincar", limpar: "limpar" }[tipo]);
+  particulas(tipo);
+}
+
+function humor() {
+  const s = estado;
+  if (!s.vivo) return 'morto';
+  if (s.saude < 40) return 'doente';
+  if (s.fome < 30) return 'faminto';
+  if (s.alegria < 30) return 'triste';
+  if (s.alegria > 75 && s.fome > 60) return 'feliz';
+  return 'normal';
+}
+
+function chocar() {
+  const b = $('chocar');
+  if (!b || b.disabled) return;
+  b.disabled = true;
+  b.textContent = 'Chocando...';
+  document.querySelectorAll('.opcao').forEach(x => { x.disabled = true; });
+  const svg = $('palco').querySelector('svg');
+  if (svg) svg.classList.add('chocando');
+  setTimeout(() => { estado = novoBicho(estado.dificuldade); salvar(); render(); reagir("nascer"); }, 1400);
+}
+
+function recomecar() {
+  estado = { ovo: true, ultimo: Date.now(), dificuldade: estado.dificuldade };
+  salvar();
+  render();
+}
+
+let confirmTimer = null;
+function reiniciar() {
+  const b = $('reiniciar');
+  if (!confirmTimer) {
+    b.textContent = 'Toque de novo para confirmar';
+    confirmTimer = setTimeout(() => { confirmTimer = null; b.textContent = 'Recomeçar'; }, 3000);
+    return;
+  }
+  clearTimeout(confirmTimer);
+  confirmTimer = null;
+  recomecar();
+}
+
+// ---------- desenho ----------
+function olhos(h) {
+  const t = '#1d1b2e';
+  if (h === 'feliz') return `<path d="M68 102q10-13 20 0M112 102q10-13 20 0" stroke="${t}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  if (h === 'doente' || h === 'morto') return `<path d="M70 92l16 16M86 92l-16 16M114 92l16 16M130 92l-16 16" stroke="${t}" stroke-width="5" stroke-linecap="round"/>`;
+  if (h === 'triste') return `<path d="M68 98L88 90M112 90L132 98" stroke="${t}" stroke-width="4" stroke-linecap="round"/><circle cx="78" cy="106" r="8" fill="${t}"/><circle cx="122" cy="106" r="8" fill="${t}"/>`;
+  return `<circle cx="78" cy="100" r="9" fill="${t}"/><circle cx="122" cy="100" r="9" fill="${t}"/><circle cx="81" cy="97" r="3" fill="#fff"/><circle cx="125" cy="97" r="3" fill="#fff"/>`;
+}
+
+function boca(h) {
+  const t = '#1d1b2e';
+  const linha = d => `<path d="${d}" stroke="${t}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  switch (h) {
+    case 'feliz': return linha('M84 124Q100 142 116 124');
+    case 'faminto': return `<ellipse cx="100" cy="128" rx="7" ry="9" fill="${t}"/>`;
+    case 'triste': return linha('M88 134Q100 122 112 134');
+    case 'doente': return linha('M84 128q4-6 8 0t8 0t8 0t8 0');
+    case 'morto': return linha('M88 130H112');
+    default: return linha('M88 124Q100 133 112 124');
+  }
+}
+
+function acessorio(tipo, cor) {
+  if (tipo === 'folha') return '<path d="M100 40Q98 22 100 12" stroke="#3b7d2e" stroke-width="4" fill="none"/><path d="M100 30Q104 2 134 8Q130 34 100 36Z" fill="#5fd068"/>';
+  if (tipo === 'antena') return `<line x1="100" y1="38" x2="100" y2="14" stroke="#2a2740" stroke-width="4"/><circle cx="100" cy="11" r="8" fill="${cor}"/>`;
+  if (tipo === 'chifres') return `<path d="M70 78L58 28L98 58Z" fill="${cor}"/><path d="M130 78L142 28L102 58Z" fill="${cor}"/>`;
+  if (tipo === 'orelhas') return `<circle cx="44" cy="80" r="16" fill="${cor}"/><circle cx="156" cy="80" r="16" fill="${cor}"/>`;
+  return '';
+}
+
+function criatura(idx, h) {
+  const e = ESPECIES[idx], gid = 'g' + idx;
+  const bochechas = (h === 'normal' || h === 'feliz')
+    ? '<ellipse cx="62" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".6"/><ellipse cx="138" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".6"/>' : '';
+  const suor = h === 'faminto' ? '<path d="M160 70q8 12 0 18q-8-6 0-18z" fill="#7dd3fc"/>' : '';
+  return `<svg class="bicho ${h}" viewBox="0 0 200 200" role="img" aria-label="${e.nome}, ${HUMOR[h].rotulo}">
+<defs>
+<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.cores[0]}"/><stop offset="1" stop-color="${e.cores[1]}"/></linearGradient>
+<pattern id="pontos-bicho" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.3" fill="#fff" opacity=".35"/><circle cx="10" cy="11" r="1" fill="#fff" opacity=".25"/></pattern>
+</defs>
+<ellipse cx="100" cy="180" rx="48" ry="7" fill="rgba(0,0,0,.18)"/>
+<g class="corpo">
+${acessorio(e.acc, e.cores[1])}
+<path d="${FORMAS[e.forma]}" fill="url(#${gid})"/>
+<path d="${FORMAS[e.forma]}" fill="url(#pontos-bicho)"/>
+<ellipse cx="78" cy="66" rx="18" ry="9" transform="rotate(-25 78 66)" fill="#fff" opacity=".35"/>
+${bochechas}
+<g class="piscar">${olhos(h)}</g>
+${boca(h)}${suor}
+</g>
+</svg>`;
+}
+
+// ---------- interface ----------
+function reagir(tipo) {
+  const svg = $('palco').querySelector('svg.bicho');
+  if (!svg || !tipo) return;
+  const classe = 'reage-' + tipo;
+  svg.classList.remove(classe);
+  void svg.getBoundingClientRect();
+  svg.classList.add(classe);
+  setTimeout(() => svg.classList.remove(classe), 900);
+}
+
+function particulas(tipo) {
+  const palco = $('palco');
+  for (let i = 0; i < 6; i++) {
+    const p = document.createElement('span');
+    p.className = 'particula ' + tipo;
+    p.style.left = (38 + Math.random() * 24) + '%';
+    p.style.top = (40 + Math.random() * 16) + '%';
+    p.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    p.style.setProperty('--dy', (tipo === 'alimentar' ? 40 + Math.random() * 30 : -(50 + Math.random() * 60)) + 'px');
+    p.style.animationDelay = (i * 70) + 'ms';
+    if (tipo === 'brincar') p.textContent = '✦';
+    palco.appendChild(p);
+    setTimeout(() => p.remove(), 1500);
+  }
+}
+
+function desenharDificuldade() {
+  const atual = estado.dificuldade || 'normal';
+  document.querySelectorAll('.opcao').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dif === atual)));
+  const desc = $('dif-desc');
+  if (desc) desc.textContent = DIFICULDADES[atual].desc;
+}
+
+function escolherDificuldade(chave) {
+  estado.dificuldade = chave;
+  salvar();
+  desenharDificuldade();
+}
+
+let modoAtual = null, chaveAtual = null;
+
+function formatarIdade(min) {
+  if (min < 60) return `${Math.floor(min)} min`;
+  if (min < 1440) return `${Math.floor(min / 60)} h`;
+  return `${Math.floor(min / 1440)} d`;
+}
+
+function rodape() {
+  const idade = estado.ovo ? '' : `Modo ${(DIFICULDADES[estado.dificuldade] || DIFICULDADES.normal).nome} · Idade: ${formatarIdade(estado.idade)} · `;
+  return idade + (persiste ? 'Salvo neste navegador' : 'Sem armazenamento: o bichinho some ao fechar a página');
+}
+
+function montar(modo) {
+  modoAtual = modo;
+  if (modo === 'ovo') {
+    $('stats').innerHTML = '';
+    $('controles').innerHTML = `<div class="dificuldades" role="group" aria-label="Dificuldade">${Object.keys(DIFICULDADES).map(k => `<button class="opcao" data-dif="${k}">${DIFICULDADES[k].nome}</button>`).join('')}</div><p class="descricao" id="dif-desc"></p><button id="chocar">Chocar ovo</button>`;
+    $('chocar').onclick = chocar;
+    document.querySelectorAll('.opcao').forEach(b => { b.onclick = () => escolherDificuldade(b.dataset.dif); });
+    desenharDificuldade();
+    return;
+  }
+  $('stats').innerHTML = [['fome', 'Fome'], ['alegria', 'Alegria'], ['limpeza', 'Limpeza'], ['saude', 'Saúde']]
+    .map(([k, r]) => `<div class="stat"><span>${r}</span><div class="barra"><i id="b-${k}"></i></div><span id="v-${k}"></span></div>`)
+    .join('');
+  $('controles').innerHTML = `
+    <div class="acoes">
+      <button id="a-alimentar">Alimentar</button>
+      <button id="a-brincar">Brincar</button>
+      <button id="a-limpar">Limpar</button>
+    </div>
+    <button id="reiniciar" class="secundario">Recomeçar</button>
+    <button id="novo" hidden>Chocar novo ovo</button>`;
+  $('a-alimentar').onclick = () => acao('alimentar');
+  $('a-brincar').onclick = () => acao('brincar');
+  $('a-limpar').onclick = () => acao('limpar');
+  $('reiniciar').onclick = reiniciar;
+  $('novo').onclick = recomecar;
+}
+
+function atualizarBicho(h) {
+  const s = estado, e = ESPECIES[s.especie];
+  $('nome').textContent = s.vivo ? e.nome : `${e.nome} (partiu)`;
+  $('status').textContent = HUMOR[h].frase;
+  for (const k of ['fome', 'alegria', 'limpeza', 'saude']) {
+    const v = Math.round(s[k]);
+    $('b-' + k).style.width = v + '%';
+    $('b-' + k).style.background = v < 25 ? 'var(--alerta)' : '';
+    $('v-' + k).textContent = v + '%';
+  }
+  ['a-alimentar', 'a-brincar', 'a-limpar'].forEach(id => { $(id).disabled = !s.vivo; });
+  $('reiniciar').hidden = !s.vivo;
+  $('novo').hidden = s.vivo;
+}
+
+function render() {
+  const modo = estado.ovo ? 'ovo' : 'bicho';
+  if (modo !== modoAtual) montar(modo);
+
+  if (modo === 'ovo') {
+    if (chaveAtual !== 'ovo') {
+      chaveAtual = 'ovo';
+      $('palco').innerHTML = OVO_SVG;
+      $('nome').textContent = 'Um ovo misterioso';
+      $('status').textContent = 'Você não sabe qual bichinho vai sair.';
+    }
+  } else {
+    const h = humor();
+    const chave = `${estado.especie}-${h}`;
+    if (chave !== chaveAtual) {
+      chaveAtual = chave;
+      $('palco').innerHTML = criatura(estado.especie, h);
+    }
+    atualizarBicho(h);
+  }
+  $('rodape').textContent = rodape();
+}
+
+// ---------- inicialização ----------
+estado = carregar() || { ovo: true, ultimo: Date.now(), dificuldade: 'normal' };
+if (!DIFICULDADES[estado.dificuldade]) estado.dificuldade = 'normal';
+avancar();
+render();
+setInterval(() => { avancar(); render(); }, 1000);
+setInterval(salvar, 10000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { avancar(); salvar(); } });
+window.addEventListener('pagehide', () => { avancar(); salvar(); });
+
+// ---------- PWA ----------
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(() => {}); }
+
+const emCasa = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+let promptInstalacao = null;
+
+function atualizarInstalacao() {
+  const area = $('instalacao');
+  if (emCasa) { area.hidden = true; return; }
+  if (promptInstalacao) {
+    area.hidden = false;
+    area.innerHTML = '<button id="btn-instalar">Instalar como app</button>';
+    $('btn-instalar').onclick = async () => {
+      const evento = promptInstalacao;
+      evento.prompt();
+      await evento.userChoice.catch(() => {});
+      promptInstalacao = null;
+      atualizarInstalacao();
+    };
+  } else if (ehIOS) {
+    area.hidden = false;
+    area.innerHTML = '<p>No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</p>';
+  } else {
+    area.hidden = true;
+  }
+}
+
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalacao = e; atualizarInstalacao(); });
+window.addEventListener('appinstalled', () => { promptInstalacao = null; atualizarInstalacao(); });
+atualizarInstalacao();
+</script>
+</body>
+</html>
