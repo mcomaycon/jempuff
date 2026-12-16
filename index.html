@@ -47,7 +47,7 @@ h1{font-size:1rem;font-weight:600;color:var(--muted);margin:4px 0 12px;text-alig
 @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes balancar{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 @keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-@media (prefers-reduced-motion:reduce){.bicho,.ovo{animation:none!important}}
+
 .nome{font-size:1.4rem;font-weight:700;margin:6px 0 2px}
 .status{color:var(--muted);font-size:.95rem;min-height:1.4em}
 .stats{display:grid;gap:10px;margin:18px 0;text-align:left}
@@ -69,6 +69,40 @@ button[hidden]{display:none}
 .opcao[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .opcao:disabled{opacity:.4}
 .descricao{margin:0 0 14px;font-size:.85rem;color:var(--muted);min-height:2.6em}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1}
+button{transition:transform .12s ease}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
+.palco{position:relative}
+.palco::before{content:'';position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bar) 22%,transparent),transparent);pointer-events:none}
+.palco .bicho{position:relative;z-index:1}
+.corpo{transform-box:fill-box;transform-origin:50% 100%;animation:respirar 3.2s ease-in-out infinite}
+.piscar{transform-box:fill-box;transform-origin:50% 50%;animation:piscar 4.6s infinite}
+.bicho.morto .corpo,.bicho.morto .piscar{animation:none}
+.bicho.reage-comer .corpo{animation:comer .7s ease-out}
+.bicho.reage-brincar .corpo{animation:pular .8s cubic-bezier(.3,.7,.4,1)}
+.bicho.reage-limpar .corpo{animation:sacudir .6s ease-in-out}
+.bicho.reage-nascer .corpo{animation:surgir .7s cubic-bezier(.2,.9,.3,1.25)}
+.trinca{stroke-dasharray:1;stroke-dashoffset:1}
+.ovo.chocando .trinca{animation:trincar .9s ease-out forwards}
+.particula{position:absolute;z-index:2;pointer-events:none;animation:voar 1.2s ease-out forwards}
+.particula.alimentar{width:7px;height:7px;border-radius:2px;background:#e9a23b}
+.particula.limpar{width:12px;height:12px;border-radius:50%;border:2px solid #7dd3fc;background:rgba(125,211,252,.25)}
+.particula.brincar{color:#ffd166;font-size:16px;line-height:1}
+@keyframes respirar{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
+@keyframes piscar{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes comer{0%{transform:scale(1,1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.97,1.05)}100%{transform:scale(1,1)}}
+@keyframes pular{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(0) scale(1.1,.9)}55%{transform:translateY(-22px) scale(.95,1.06)}85%{transform:translateY(0) scale(1.06,.94)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes sacudir{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes surgir{0%{transform:scale(.2)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes trincar{to{stroke-dashoffset:0}}
+@keyframes voar{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .particula{display:none!important}
+  .ovo.chocando .trinca{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
@@ -126,11 +160,18 @@ const DIFICULDADES = {
 };
 
 const OVO_SVG = `<svg class="bicho ovo" viewBox="0 0 200 200" role="img" aria-label="Ovo">
-<defs><linearGradient id="gov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#eedcb4"/></linearGradient></defs>
+<defs>
+<linearGradient id="gov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#eedcb4"/></linearGradient>
+<pattern id="pontos-ovo" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.6" fill="#b8924f" opacity=".35"/><circle cx="12" cy="12" r="1.1" fill="#b8924f" opacity=".25"/></pattern>
+<path id="casca" d="M100 26C140 26 162 98 162 130C162 162 134 178 100 178C66 178 38 162 38 130C38 98 60 26 100 26Z"/>
+</defs>
 <ellipse cx="100" cy="180" rx="44" ry="7" fill="rgba(0,0,0,.18)"/>
-<path d="M100 26C140 26 162 98 162 130C162 162 134 178 100 178C66 178 38 162 38 130C38 98 60 26 100 26Z" fill="url(#gov)"/>
+<use href="#casca" fill="url(#gov)"/>
+<use href="#casca" fill="url(#pontos-ovo)"/>
 <circle cx="78" cy="110" r="8" fill="#e2cd98"/><circle cx="124" cy="134" r="11" fill="#e2cd98"/><circle cx="116" cy="82" r="6" fill="#e2cd98"/>
+<path class="trinca" pathLength="1" d="M96 92l9 10-7 9 8 10-4 11" stroke="#8a6d3b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
+
 
 // ---------- persistência ----------
 let persiste = true;
@@ -185,6 +226,8 @@ function acao(tipo) {
   if (tipo === 'limpar')    { s.limpeza = clamp(s.limpeza + 60 * e); }
   salvar();
   render();
+  reagir({ alimentar: "comer", brincar: "brincar", limpar: "limpar" }[tipo]);
+  particulas(tipo);
 }
 
 function humor() {
@@ -205,7 +248,7 @@ function chocar() {
   document.querySelectorAll('.opcao').forEach(x => { x.disabled = true; });
   const svg = $('palco').querySelector('svg');
   if (svg) svg.classList.add('chocando');
-  setTimeout(() => { estado = novoBicho(estado.dificuldade); salvar(); render(); }, 1400);
+  setTimeout(() => { estado = novoBicho(estado.dificuldade); salvar(); render(); reagir("nascer"); }, 1400);
 }
 
 function recomecar() {
@@ -260,19 +303,53 @@ function acessorio(tipo, cor) {
 function criatura(idx, h) {
   const e = ESPECIES[idx], gid = 'g' + idx;
   const bochechas = (h === 'normal' || h === 'feliz')
-    ? '<ellipse cx="62" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".35"/><ellipse cx="138" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".35"/>' : '';
+    ? '<ellipse cx="62" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".6"/><ellipse cx="138" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".6"/>' : '';
   const suor = h === 'faminto' ? '<path d="M160 70q8 12 0 18q-8-6 0-18z" fill="#7dd3fc"/>' : '';
   return `<svg class="bicho ${h}" viewBox="0 0 200 200" role="img" aria-label="${e.nome}, ${HUMOR[h].rotulo}">
-<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.cores[0]}"/><stop offset="1" stop-color="${e.cores[1]}"/></linearGradient></defs>
+<defs>
+<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.cores[0]}"/><stop offset="1" stop-color="${e.cores[1]}"/></linearGradient>
+<pattern id="pontos-bicho" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.3" fill="#fff" opacity=".35"/><circle cx="10" cy="11" r="1" fill="#fff" opacity=".25"/></pattern>
+</defs>
 <ellipse cx="100" cy="180" rx="48" ry="7" fill="rgba(0,0,0,.18)"/>
+<g class="corpo">
 ${acessorio(e.acc, e.cores[1])}
 <path d="${FORMAS[e.forma]}" fill="url(#${gid})"/>
+<path d="${FORMAS[e.forma]}" fill="url(#pontos-bicho)"/>
 <ellipse cx="78" cy="66" rx="18" ry="9" transform="rotate(-25 78 66)" fill="#fff" opacity=".35"/>
-${bochechas}${olhos(h)}${boca(h)}${suor}
+${bochechas}
+<g class="piscar">${olhos(h)}</g>
+${boca(h)}${suor}
+</g>
 </svg>`;
 }
 
 // ---------- interface ----------
+function reagir(tipo) {
+  const svg = $('palco').querySelector('svg.bicho');
+  if (!svg || !tipo) return;
+  const classe = 'reage-' + tipo;
+  svg.classList.remove(classe);
+  void svg.getBoundingClientRect();
+  svg.classList.add(classe);
+  setTimeout(() => svg.classList.remove(classe), 900);
+}
+
+function particulas(tipo) {
+  const palco = $('palco');
+  for (let i = 0; i < 6; i++) {
+    const p = document.createElement('span');
+    p.className = 'particula ' + tipo;
+    p.style.left = (38 + Math.random() * 24) + '%';
+    p.style.top = (40 + Math.random() * 16) + '%';
+    p.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    p.style.setProperty('--dy', (tipo === 'alimentar' ? 40 + Math.random() * 30 : -(50 + Math.random() * 60)) + 'px');
+    p.style.animationDelay = (i * 70) + 'ms';
+    if (tipo === 'brincar') p.textContent = '✦';
+    palco.appendChild(p);
+    setTimeout(() => p.remove(), 1500);
+  }
+}
+
 function desenharDificuldade() {
   const atual = estado.dificuldade || 'normal';
   document.querySelectorAll('.opcao').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dif === atual)));
