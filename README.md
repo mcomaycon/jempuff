@@ -134,7 +134,6 @@ Ideias para explorar conforme o projeto evoluir:
 - Estágios de crescimento e evolução.
 - Minijogos e conquistas.
 - Coleção de criaturas descobertas.
-- Miniaturas dos JeMPuffs para impressão 3D.
 
 ## 💚 Sobre a JeM
 
