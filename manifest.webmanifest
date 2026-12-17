@@ -2,7 +2,7 @@
   "id": "./",
   "name": "JeMPuff",
   "short_name": "JeMPuff",
-  "description": "Cuide de um bichinho ilustrado sorteado no ovo. Funciona sem internet depois da primeira visita.",
+  "description": "Cuide de um Puff ilustrado sorteado no ovo. Funciona sem internet depois da primeira visita.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

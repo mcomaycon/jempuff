@@ -1,0 +1,35 @@
+.minigame-fundo{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(12,10,24,.55);backdrop-filter:blur(3px)}
+.minigame-fundo[hidden]{display:none}
+.minigame{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;animation:entrar .3s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes entrar{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.minigame h2{font-size:1.2rem;margin:4px 0 6px}
+.placar{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:10px 0;font-variant-numeric:tabular-nums}
+.grade{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px;max-height:50vh;overflow:auto;padding:4px;margin-bottom:12px}
+.carta{position:relative;aspect-ratio:1;width:100%;padding:0;background:transparent;perspective:600px}
+.cara{position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,.7,.4,1)}
+.cara.verso{background:var(--bar) radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px) 0 0/10px 10px;border:1px solid var(--line)}
+.cara.frente{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.cara.frente svg{width:62%;height:62%}
+.carta.virada .verso{transform:rotateY(180deg)}
+.carta.virada .frente{transform:rotateY(0)}
+.carta.certa .frente{box-shadow:inset 0 0 0 2px var(--bar);opacity:.7}
+
+/* batalha naval (caça) */
+.mar{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;padding:8px;border-radius:14px;background:linear-gradient(160deg,#2a7d9c,#174c66);margin-bottom:10px}
+.celula{position:relative;aspect-ratio:1;width:100%;padding:0;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:5px;transition:background .3s}
+.celula:hover:not(:disabled){background:rgba(255,255,255,.24)}
+.celula.agua::after{content:'';position:absolute;inset:32%;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:onda .8s ease-out forwards}
+.celula.acerto{background:#e8553a;animation:estourar .5s ease-out}
+.celula.afundado{background:#2b2f3a}
+.celula.revelado{background:rgba(255,255,255,.22)}
+.celula.acerto::after,.celula.afundado::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:.85em;color:#fff}
+.celula.afundado::after{color:#ffb4a2}
+.caca-msg{min-height:1.4em;font-size:.9rem;color:var(--muted);margin:0 0 12px}
+.fim-titulo{font-size:1.15rem;margin:8px 0 4px}
+@keyframes onda{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+@keyframes estourar{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+/* escolha do minijogo */
+.niveis{display:grid;gap:8px;margin:14px 0}
+.nivel{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px 14px}
+.nivel span{font-size:.8rem;color:var(--muted);font-weight:400}

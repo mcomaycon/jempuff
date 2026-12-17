@@ -1,0 +1,90 @@
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f4ff;--card:#ffffff;--ink:#1d1b2e;--muted:#6b6880;--line:#e6e2f5;
+  --bar:#7c5cff;--btn:#1d1b2e;--btn-ink:#ffffff;--alerta:#c2410c;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15131f;--card:#201d2e;--ink:#f2f0fa;--muted:#a6a2bd;--line:#34304a;
+    --bar:#a58bff;--btn:#f2f0fa;--btn-ink:#15131f;--alerta:#fb923c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15131f;--card:#201d2e;--ink:#f2f0fa;--muted:#a6a2bd;--line:#34304a;
+  --bar:#a58bff;--btn:#f2f0fa;--btn-ink:#15131f;--alerta:#fb923c;
+  color-scheme:dark;
+}
+*{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:420px;margin:0 auto;padding:16px}
+h1{font-size:1rem;font-weight:600;color:var(--muted);margin:4px 0 12px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;text-align:center}
+.palco{height:210px;display:flex;align-items:center;justify-content:center}
+.bicho{width:190px;height:190px;max-width:70vw;max-height:70vw;animation:flutuar 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.bicho.doente,.bicho.triste{animation-duration:3.6s}
+.bicho.morto{animation:none;filter:grayscale(1);opacity:.6}
+.ovo{animation:balancar 1.4s ease-in-out infinite}
+.ovo.chocando{animation:tremer .18s linear infinite}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes balancar{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+.nome{font-size:1.4rem;font-weight:700;margin:6px 0 2px}
+.status{color:var(--muted);font-size:.95rem;min-height:1.4em}
+.stats{display:grid;gap:10px;margin:18px 0;text-align:left}
+.stat{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:10px;font-size:.9rem}
+.stat span:last-child{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.barra{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--bar);border-radius:99px;transition:width .5s}
+button{font:inherit;border:0;border-radius:14px;padding:12px 8px;background:var(--btn);color:var(--btn-ink);cursor:pointer;font-weight:600;width:100%}
+button:disabled{opacity:.4;cursor:not-allowed}
+button[hidden]{display:none}
+.acoes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.secundario{margin-top:12px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;font-size:.85rem}
+.rodape{margin-top:14px;font-size:.8rem;color:var(--muted)}
+.instalacao{margin-top:14px;font-size:.85rem;color:var(--muted);line-height:1.4}
+.instalacao[hidden]{display:none}
+.instalacao p{margin:0}
+.dificuldades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.opcao{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;font-size:.9rem;padding:10px 6px}
+.opcao[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.opcao:disabled{opacity:.4}
+.descricao{margin:0 0 14px;font-size:.85rem;color:var(--muted);min-height:2.6em}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1}
+button{transition:transform .12s ease}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
+.palco{position:relative}
+.palco::before{content:'';position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bar) 22%,transparent),transparent);pointer-events:none}
+.palco .bicho{position:relative;z-index:1}
+.corpo{transform-box:fill-box;transform-origin:50% 100%;animation:respirar 3.2s ease-in-out infinite}
+.piscar{transform-box:fill-box;transform-origin:50% 50%;animation:piscar 4.6s infinite}
+.bicho.morto .corpo,.bicho.morto .piscar{animation:none}
+.bicho.reage-comer .corpo{animation:comer .7s ease-out}
+.bicho.reage-brincar .corpo{animation:pular .8s cubic-bezier(.3,.7,.4,1)}
+.bicho.reage-limpar .corpo{animation:sacudir .6s ease-in-out}
+.bicho.reage-nascer .corpo{animation:surgir .7s cubic-bezier(.2,.9,.3,1.25)}
+.trinca{stroke-dasharray:1;stroke-dashoffset:1}
+.ovo.chocando .trinca{animation:trincar .9s ease-out forwards}
+.particula{position:absolute;z-index:2;pointer-events:none;animation:voar 1.2s ease-out forwards}
+.particula.alimentar{width:7px;height:7px;border-radius:2px;background:#e9a23b}
+.particula.limpar{width:12px;height:12px;border-radius:50%;border:2px solid #7dd3fc;background:rgba(125,211,252,.25)}
+.particula.brincar{color:#ffd166;font-size:16px;line-height:1}
+@keyframes respirar{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
+@keyframes piscar{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes comer{0%{transform:scale(1,1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.97,1.05)}100%{transform:scale(1,1)}}
+@keyframes pular{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(0) scale(1.1,.9)}55%{transform:translateY(-22px) scale(.95,1.06)}85%{transform:translateY(0) scale(1.06,.94)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes sacudir{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes surgir{0%{transform:scale(.2)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes trincar{to{stroke-dashoffset:0}}
+@keyframes voar{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .particula{display:none!important}
+  .ovo.chocando .trinca{stroke-dashoffset:0}
+}
