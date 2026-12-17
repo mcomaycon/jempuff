@@ -1,5 +1,5 @@
 // Troque a versão ao publicar mudanças no jogo, para forçar a atualização do cache.
-const VERSAO = 'JeMPuff-v7';
+const VERSAO = 'JeMPuff-v8';
 const CASCA = [
   './',
   './index.html',

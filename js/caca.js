@@ -78,7 +78,8 @@ function atirarCaca(y, x) {
   const c = caca;
   if (!c || c.fim) return;
   const r = atirar(c.tab, y, x);
-  if (r.resultado === 'repetido') return;
+  if (r.resultado === 'repetido') { tocar('repetido'); return; }
+  tocar({ agua: 'agua', acerto: 'acerto', afundou: 'afundou' }[r.resultado]);
   c.msg = { agua: 'Água.', acerto: 'Acertou!', afundou: `Afundou um navio de ${r.tamanho}!` }[r.resultado];
   const m = $('minigame-corpo').querySelector('.caca-msg');
   if (m) m.textContent = c.msg;
@@ -98,6 +99,7 @@ function faixaCaca(c) {
 function encerrarCaca(resultado) {
   caca.fim = resultado;
   caca.faixa = faixaCaca(caca);
+  tocarFaixa(caca.faixa);
   atualizarCaca();
   setTimeout(desenharCaca, 900);
 }

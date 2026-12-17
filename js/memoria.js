@@ -51,6 +51,7 @@ function encerrarMemoria(resultado) {
   const m = memoria;
   m.fim = resultado;
   m.faixa = faixaMemoria(m);
+  tocarFaixa(m.faixa);
   setTimeout(() => { if (memoria === m) desenharMemoria(); }, 600);
 }
 
@@ -134,6 +135,7 @@ function virarCarta(i) {
   if (c.virada || c.certa) return;
   c.virada = true;
   m.abertas.push(i);
+  tocar('virar');
   atualizarCarta(i);
   if (m.abertas.length < 2) return;
 
@@ -151,6 +153,7 @@ function virarCarta(i) {
     abertas.forEach(k => atualizarCarta(k));
     let msg = 'Par encontrado!';
     if (m.pares % 3 === 0 && m.erros > 0) { m.erros--; msg = 'Par encontrado! Um erro foi perdoado.'; }
+    tocar(msg.includes('perdoado') ? 'perdao' : 'par');
     setMensagemMemoria(msg);
     atualizarPlacar();
     m.travado = false;
@@ -161,6 +164,7 @@ function virarCarta(i) {
 
   m.erros++;
   m.erroSeguido++;
+  tocar('erro');
   setMensagemMemoria(a.forma === b.forma ? 'Quase! Mesma forma, outra cor.'
     : a.cor === b.cor ? 'Quase! Mesma cor, outra forma.' : 'Não era par. Tente de novo.');
   atualizarPlacar();
@@ -191,6 +195,7 @@ function espiarMemoria() {
     atualizarCarta(k);
     if (!m.vistas.includes(k)) m.vistas.push(k);
   });
+  tocar('espiada');
   setMensagemMemoria('Espiada: um par ficou à vista por um instante.');
   atualizarBotoesMemoria();
   setTimeout(() => {
@@ -211,6 +216,7 @@ function dicaMemoria() {
   m.erroSeguido = 0;
   m.travado = true;
   [a, b].forEach(k => { m.cartas[k].dica = true; atualizarCarta(k); });
+  tocar('dica');
   setMensagemMemoria('Dica: esse par já apareceu antes.');
   atualizarBotoesMemoria();
   setTimeout(() => {

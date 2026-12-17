@@ -69,6 +69,7 @@ function tickBolhas(dt) {
   const escapam = b.ativas.filter(o => o.y > ALTURA_TANQUE);
   escapam.forEach(o => o.el.remove());
   b.escapadas += escapam.length;
+  if (escapam.length) tocar('escapa');
   b.ativas = b.ativas.filter(o => !escapam.includes(o));
   atualizarPlacarBolhas();
   if (b.spawned >= b.cfg.total && b.ativas.length === 0) encerrarBolhas();
@@ -110,6 +111,7 @@ function encerrarBolhas() {
   const b = bolhas;
   b.fim = true;
   b.faixa = faixaBolhas(b);
+  tocarFaixa(b.faixa);
   cancelAnimationFrame(b.id);
   setTimeout(() => { if (bolhas === b) desenharBolhas(); }, 700);
 }

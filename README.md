@@ -26,7 +26,7 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Dois minijogos em Brincar, Memória e Batalha naval, com níveis ligados à dificuldade.
 - Lavagem de bolhas em Limpar, com velocidade conforme a dificuldade.
 - Pescaria de frutas em Alimentar, com velocidade conforme a dificuldade.
-- Som ao estourar bolhas, com botão para silenciar no menu.
+- Sons em todas as ações dos minijogos (cartas, acertos, frutas, estouros e resultados), com botão para silenciar no menu.
 - Resultados em faixas (ouro, prata, bronze e falha): nenhuma partida tira a ação de brincar.
 - Memória com espiada, dica e perdão de erros a cada 3 pares.
 - Temas claro e escuro, escolhidos no topo da tela.

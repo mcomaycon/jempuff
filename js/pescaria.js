@@ -68,7 +68,9 @@ function moverCesto(x) {
   const p = pescaria;
   if (!p) return;
   const w = p.cfg.cesto;
+  const anterior = p.cesto;
   p.cesto = Math.min(100 - w / 2, Math.max(w / 2, x));
+  if (Math.abs(p.cesto - anterior) > 0.5) tocar('cesto');
   if (p.cestoEl) {
     p.cestoEl.style.left = (p.cesto - w / 2) + '%';
     p.cestoEl.style.width = w + '%';
@@ -99,6 +101,8 @@ function tickPescaria(dt) {
   apanhadas.forEach(o => { o.el.classList.add('pegou'); setTimeout(() => o.el.remove(), 300); });
   const perdidas = p.ativas.filter(o => !apanhadas.includes(o) && o.y > ALTURA_PESCARIA);
   perdidas.forEach(o => o.el.remove());
+  if (apanhadas.length) tocar('fruta');
+  if (perdidas.length) tocar('fruta_perdida');
   p.apanhadas += apanhadas.length;
   p.perdidas += perdidas.length;
   p.ativas = p.ativas.filter(o => !apanhadas.includes(o) && !perdidas.includes(o));
@@ -128,6 +132,7 @@ function encerrarPescaria() {
   const p = pescaria;
   p.fim = true;
   p.faixa = faixaPescaria(p);
+  tocarFaixa(p.faixa);
   cancelAnimationFrame(p.id);
   setTimeout(() => { if (pescaria === p) desenharPescaria(); }, 700);
 }
