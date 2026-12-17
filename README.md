@@ -26,6 +26,7 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Dois minijogos em Brincar, Memória e Batalha naval, com níveis ligados à dificuldade.
 - Lavagem de bolhas em Limpar, com velocidade conforme a dificuldade.
 - Pescaria de frutas em Alimentar, com velocidade conforme a dificuldade.
+- Som ao estourar bolhas, com botão para silenciar no menu.
 - Resultados em faixas (ouro, prata, bronze e falha): nenhuma partida tira a ação de brincar.
 - Memória com espiada, dica e perdão de erros a cada 3 pares.
 - Temas claro e escuro, escolhidos no topo da tela.
@@ -122,6 +123,7 @@ JeMPuff/
 │   ├── regras.js         # regras do Puff (fome, alegria, saúde...)
 │   ├── desenho.js        # desenho SVG das criaturas
 │   ├── interface.js      # tela principal e reações
+│   ├── som.js            # efeitos sonoros e silenciar
 │   ├── resultado.js      # faixas de resultado dos minijogos
 │   ├── memoria.js        # minijogo da memória
 │   ├── caca.js           # minijogo batalha naval

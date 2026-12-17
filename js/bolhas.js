@@ -91,6 +91,7 @@ function estourarBolha(id) {
   if (!o) return;
   b.ativas = b.ativas.filter(x => x !== o);
   b.estouradas++;
+  tocarPop();
   o.el.classList.add('estourada');
   setTimeout(() => o.el.remove(), 250);
   atualizarPlacarBolhas();

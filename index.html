@@ -19,9 +19,12 @@
 <body>
 <main class="wrap">
   <h1>JeMPuff</h1>
-  <div class="tema" role="group" aria-label="Tema">
-    <button data-tema="light" aria-pressed="false">Claro</button>
-    <button data-tema="dark" aria-pressed="false">Escuro</button>
+  <div class="menu">
+    <div class="tema" role="group" aria-label="Tema">
+      <button data-tema="light" aria-pressed="false">Claro</button>
+      <button data-tema="dark" aria-pressed="false">Escuro</button>
+    </div>
+    <button id="btn-som" class="secundario" aria-pressed="false">Som: ligado</button>
   </div>
   <section class="card">
     <div class="palco" id="palco"></div>
@@ -43,6 +46,7 @@
 <script src="js/regras.js"></script>
 <script src="js/desenho.js"></script>
 <script src="js/interface.js"></script>
+<script src="js/som.js"></script>
 <script src="js/resultado.js"></script>
 <script src="js/memoria.js"></script>
 <script src="js/caca.js"></script>

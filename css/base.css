@@ -95,3 +95,8 @@ button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
 /* botões de tema, separados do seletor de dificuldade */
 .tema button{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;font-size:.9rem;padding:10px 6px}
 .tema button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+
+/* menu geral: tema e som */
+.menu{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
+.menu .tema{margin:0}
+#btn-som{width:220px;max-width:100%;margin-top:0}
