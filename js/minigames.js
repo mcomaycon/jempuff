@@ -5,6 +5,7 @@ let minigameAtivo = null; // 'memoria' | 'caca' | 'bolhas' | null
 
 function abrirBrincar() {
   pararBolhas();
+  pararPescaria();
   memoria = null;
   caca = null;
   minigameAtivo = null;
@@ -28,6 +29,7 @@ function desenharEscolhaMinigame() {
 
 function fecharMinigame() {
   pararBolhas();
+  pararPescaria();
   $('minigame-fundo').hidden = true;
   memoria = null;
   caca = null;
@@ -37,6 +39,7 @@ function fecharMinigame() {
 function tentarNovamente() {
   if (minigameAtivo === 'caca') iniciarCaca(caca.dif);
   else if (minigameAtivo === 'bolhas') iniciarBolhas(bolhas.dif);
+  else if (minigameAtivo === 'pescaria') iniciarPescaria(pescaria.dif);
   else iniciarMemoria(memoria.nivel);
 }
 
@@ -60,7 +63,7 @@ $('minigame-corpo').addEventListener('click', ev => {
   switch (botao.dataset.acao) {
     case 'fechar': case 'sair': fecharMinigame(); break;
     case 'continuar': {
-      const atual = minigameAtivo === 'caca' ? caca : minigameAtivo === 'bolhas' ? bolhas : memoria;
+      const atual = minigameAtivo === 'caca' ? caca : minigameAtivo === 'bolhas' ? bolhas : minigameAtivo === 'pescaria' ? pescaria : memoria;
       const acaoFinal = atual.acaoFinal || 'brincar';
       const intensidade = FAIXAS[atual.faixa].intensidade;
       fecharMinigame();

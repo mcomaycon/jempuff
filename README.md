@@ -25,6 +25,7 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Três níveis de dificuldade.
 - Dois minijogos em Brincar, Memória e Batalha naval, com níveis ligados à dificuldade.
 - Lavagem de bolhas em Limpar, com velocidade conforme a dificuldade.
+- Pescaria de frutas em Alimentar, com velocidade conforme a dificuldade.
 - Resultados em faixas (ouro, prata, bronze e falha): nenhuma partida tira a ação de brincar.
 - Memória com espiada, dica e perdão de erros a cada 3 pares.
 - Temas claro e escuro, escolhidos no topo da tela.
@@ -48,7 +49,7 @@ Cada ovo guarda uma surpresa! Atualmente, existem dez criaturas que podem nascer
 
 1. Antes de chocar o ovo, escolha o nível de dificuldade.
 2. Choque o ovo e descubra seu Puff.
-3. Alimente, brinque e mantenha seu companheiro limpo. Ao tocar em Brincar, escolha entre Memória e Batalha naval. Ao tocar em Limpar, estoure as bolhas antes que escapem. Ao final, a faixa do resultado (ouro, prata, bronze ou falha) define quanto ele aproveita.
+3. Alimente, brinque e mantenha seu companheiro limpo. Ao tocar em Brincar, escolha entre Memória e Batalha naval. Ao tocar em Limpar, estoure as bolhas antes que escapem. Ao tocar em Alimentar, apanhe as frutas com o cesto. Ao final, a faixa do resultado (ouro, prata, bronze ou falha) define quanto ele aproveita.
 4. Acompanhe seus indicadores e volte regularmente para cuidar dele.
 
 Se as necessidades forem negligenciadas, a saúde poderá diminuir até que a criatura não resista. Nesse caso, você poderá chocar um novo ovo.
@@ -125,6 +126,7 @@ JeMPuff/
 │   ├── memoria.js        # minijogo da memória
 │   ├── caca.js           # minijogo batalha naval
 │   ├── bolhas.js         # lavagem de bolhas (ação limpar)
+│   ├── pescaria.js       # pescaria de frutas (ação alimentar)
 │   ├── minigames.js      # escolha e janela dos minijogos
 │   ├── tema.js           # tema claro e escuro
 │   ├── pwa.js            # instalação como app

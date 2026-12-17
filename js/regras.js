@@ -30,7 +30,7 @@ function acao(tipo, intensidade = 1) {
   if (!estado.vivo) return;
   const s = estado;
   const e = (DIFICULDADES[s.dificuldade] || DIFICULDADES.normal).efeito;
-  if (tipo === 'alimentar') { s.fome = clamp(s.fome + 40 * e); s.limpeza = clamp(s.limpeza - 5); }
+  if (tipo === 'alimentar') { s.fome = clamp(s.fome + 40 * e * intensidade); s.limpeza = clamp(s.limpeza - 5 * intensidade); }
   if (tipo === 'brincar')   { s.alegria = clamp(s.alegria + 40 * e * intensidade); s.fome = clamp(s.fome - 8 * intensidade); }
   if (tipo === 'limpar')    { s.limpeza = clamp(s.limpeza + 60 * e * intensidade); }
   salvar();
