@@ -23,6 +23,8 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Dez espécies de criaturas, com formas, cores e acessórios próprios.
 - Nascimento aleatório a partir de um ovo misterioso.
 - Três níveis de dificuldade.
+- Dois minijogos, Memória e Batalha naval, com níveis ligados à dificuldade.
+- Temas claro e escuro, escolhidos no topo da tela.
 - Ações de alimentação, brincadeira e limpeza.
 - Indicadores de fome, alegria, limpeza e saúde.
 - Expressões e estados de humor dinâmicos.
@@ -37,13 +39,13 @@ Cada ovo guarda uma surpresa! Atualmente, existem dez criaturas que podem nascer
 
 ![Galeria das dez criaturas do JeMPuff: Brisa, Pudim, Ômega, Nuvem, Tofu, Coral, Lume, Musgo, Brasa e Mochi](docs/images/jempuff-criaturas.png)
 
-*Prévia das criaturas renderizadas a partir dos desenhos originais do jogo, em seu estado de humor normal.*
+*Prévia das criaturas renderizadas a partir dos desenhos originais do jogo, no estado feliz.*
 
 ## 🕹️ Como jogar
 
-1. Escolha o nível de dificuldade.
-2. Choque o ovo e descubra seu puff.
-3. Alimente, brinque e mantenha seu companheiro limpo.
+1. Antes de chocar o ovo, escolha o nível de dificuldade.
+2. Choque o ovo e descubra seu Puff.
+3. Alimente, brinque e mantenha seu companheiro limpo. Ao tocar em Brincar, escolha entre Memória e Batalha naval. A ação só acontece se você vencer.
 4. Acompanhe seus indicadores e volte regularmente para cuidar dele.
 
 Se as necessidades forem negligenciadas, a saúde poderá diminuir até que a criatura não resista. Nesse caso, você poderá chocar um novo ovo.
@@ -100,18 +102,32 @@ Não é necessário executar `npm install` ou realizar um build. Para testar o S
 ## 📂 Estrutura do projeto
 
 ```text
-jempuff/
-├── docs/
-│   └── images/
-│       └── jempuff-criaturas.png
+JeMPuff/
+├── css/
+│   ├── base.css          # visual, texturas, animações e temas
+│   └── minigames.css     # janela dos minijogos
+├── docs/images/
+│   └── jempuff-criaturas.png
 ├── icons/
 │   ├── apple-touch-icon.png
 │   ├── icon-192.png
 │   └── icon-512.png
+├── js/
+│   ├── config.js         # espécies, humores, dificuldades
+│   ├── persistencia.js   # salvamento no navegador
+│   ├── regras.js         # regras do Puff (fome, alegria, saúde...)
+│   ├── desenho.js        # desenho SVG das criaturas
+│   ├── interface.js      # tela principal e reações
+│   ├── memoria.js        # minijogo da memória
+│   ├── caca.js           # minijogo batalha naval
+│   ├── minigames.js      # escolha e janela dos minijogos
+│   ├── tema.js           # tema claro e escuro
+│   ├── pwa.js            # instalação como app
+│   └── main.js           # inicialização
 ├── .gitignore
 ├── index.html
 ├── manifest.webmanifest
-├── sw.js
+├── sw.js                 # cache offline (troque VERSAO ao mudar arquivos)
 └── README.md
 ```
 
@@ -132,7 +148,7 @@ Ideias para explorar conforme o projeto evoluir:
 - Novas espécies e variações de cores.
 - Personalização do nome e dos acessórios.
 - Estágios de crescimento e evolução.
-- Minijogos e conquistas.
+- Conquistas e novas formas de brincar.
 - Coleção de criaturas descobertas.
 
 ## 💚 Sobre a JeM
