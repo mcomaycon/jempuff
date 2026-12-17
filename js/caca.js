@@ -2,9 +2,9 @@
 // Um jogador atira no mar escondido até afundar toda a frota.
 // As chaves são as mesmas dificuldades do JeMPuff (facil, normal, dificil).
 const NIVEIS_CACA = {
-  facil:   { nome: 'Fácil',   tamanho: 6,  frota: [3, 2, 2],             limite: Infinity, regra: 'Mar 6×6 · 3 navios · tiros na água ilimitados' },
-  normal:  { nome: 'Normal',  tamanho: 8,  frota: [3, 3, 2, 2, 2],       limite: 12,       regra: 'Mar 8×8 · 5 navios · limite de 12 tiros na água' },
-  dificil: { nome: 'Difícil', tamanho: 10, frota: [4, 3, 3, 2, 2, 2, 1], limite: 8,        regra: 'Mar 10×10 · 7 navios · limite de 8 tiros na água' }
+  facil:   { nome: 'Fácil',   tamanho: 6,  frota: [3, 2, 2],             limite: Infinity, faixa: { ouro: 2, prata: 5 }, regra: 'Mar 6×6 · 3 navios · tiros na água ilimitados' },
+  normal:  { nome: 'Normal',  tamanho: 8,  frota: [3, 3, 2, 2, 2],       limite: 12,       faixa: { ouro: 3, prata: 6 }, regra: 'Mar 8×8 · 5 navios · limite de 12 tiros na água' },
+  dificil: { nome: 'Difícil', tamanho: 10, frota: [4, 3, 3, 2, 2, 2, 1], limite: 8,        faixa: { ouro: 2, prata: 4 }, regra: 'Mar 10×10 · 7 navios · limite de 8 tiros na água' }
 };
 
 let caca = null; // partida atual: { dif, cfg, tab, msg, fim }
@@ -87,8 +87,17 @@ function atirarCaca(y, x) {
   else if (c.cfg.limite !== Infinity && c.tab.erros >= c.cfg.limite) encerrarCaca('perdeu');
 }
 
+// Vitória: faixa pelos tiros na água. Derrota pelo limite: bronze se afundou metade da frota, falha no restante.
+function faixaCaca(c) {
+  const t = c.tab;
+  if (c.fim === 'venceu') return t.erros <= c.cfg.faixa.ouro ? 'ouro' : t.erros <= c.cfg.faixa.prata ? 'prata' : 'bronze';
+  const afundados = t.navios.filter(n => n.afundado).length;
+  return afundados >= t.navios.length / 2 ? 'bronze' : 'falha';
+}
+
 function encerrarCaca(resultado) {
   caca.fim = resultado;
+  caca.faixa = faixaCaca(caca);
   atualizarCaca();
   setTimeout(desenharCaca, 900);
 }
@@ -101,11 +110,9 @@ function desenharCaca() {
       celulas.push(`<button class="celula" data-y="${y}" data-x="${x}" aria-label="Linha ${y + 1}, coluna ${x + 1}"></button>`);
     }
   }
-  const rodape = c.fim === 'venceu'
-    ? '<h2 class="fim-titulo">Frota afundada!</h2><p class="descricao">Ele adorou caçar os navios.</p><button data-acao="continuar">Continuar</button>'
-    : c.fim === 'perdeu'
-      ? '<h2 class="fim-titulo">Tiros na água demais</h2><p class="descricao">Ele não quis brincar dessa vez.</p><button data-acao="tentar">Tentar de novo</button><button class="secundario" data-acao="fechar">Voltar ao Puff</button>'
-      : '<button class="secundario" data-acao="sair">Sair sem brincar</button>';
+  const rodape = c.fim
+    ? `<h2 class="fim-titulo">${FAIXAS[c.faixa].titulo}</h2><p class="descricao">Faixa ${FAIXAS[c.faixa].nome}: ${FAIXAS[c.faixa].texto}</p><button data-acao="continuar">Continuar</button> <button class="secundario" data-acao="tentar">Jogar de novo</button>`
+    : '<button class="secundario" data-acao="sair">Sair sem brincar</button>';
   $('minigame-corpo').innerHTML = `
     <h2 id="minigame-titulo">Batalha naval · ${c.cfg.nome}</h2>
     <p class="descricao">${c.cfg.regra}</p>

@@ -33,3 +33,15 @@
 .niveis{display:grid;gap:8px;margin:14px 0}
 .nivel{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px 14px}
 .nivel span{font-size:.8rem;color:var(--muted);font-weight:400}
+
+/* memória: mensagens, ajudas e dica */
+.memoria-msg{min-height:1.4em;font-size:.9rem;color:var(--muted);margin:0 0 8px}
+.memoria-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.carta.dica .cara.verso{box-shadow:0 0 0 3px #ffd166;animation:pulsar 1s ease-in-out infinite}
+@keyframes pulsar{0%,100%{box-shadow:0 0 0 3px #ffd166}50%{box-shadow:0 0 0 6px rgba(255,209,102,.3)}}
+
+/* lavagem de bolhas */
+.tanque{position:relative;height:320px;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--bar) 18%,var(--card)),var(--card));margin-bottom:12px;touch-action:manipulation}
+.bolha{position:absolute;bottom:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 30% 30%,#fff 0 12%,rgba(255,255,255,.55) 26%,rgba(255,255,255,.15) 62%);border:2px solid rgba(255,255,255,.75);box-shadow:inset -4px -6px 10px rgba(0,0,0,.08)}
+.bolha.estourada{animation:estourarBolha .25s ease-out forwards;pointer-events:none}
+@keyframes estourarBolha{to{transform:scale(1.5);opacity:0}}

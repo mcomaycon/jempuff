@@ -91,3 +91,7 @@ button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
 
 /* seletor de tema */
 .tema{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:220px;margin:0 auto 14px}
+
+/* botões de tema, separados do seletor de dificuldade */
+.tema button{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;font-size:.9rem;padding:10px 6px}
+.tema button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}

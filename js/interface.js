@@ -74,7 +74,7 @@ function montar(modo) {
     <button id="novo" hidden>Chocar novo ovo</button>`;
   $('a-alimentar').onclick = () => acao('alimentar');
   $('a-brincar').onclick = () => abrirBrincar();
-  $('a-limpar').onclick = () => acao('limpar');
+  $('a-limpar').onclick = () => abrirLimpar();
   $('reiniciar').onclick = reiniciar;
   $('novo').onclick = recomecar;
 }

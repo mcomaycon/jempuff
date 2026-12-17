@@ -23,7 +23,10 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Dez espécies de criaturas, com formas, cores e acessórios próprios.
 - Nascimento aleatório a partir de um ovo misterioso.
 - Três níveis de dificuldade.
-- Dois minijogos, Memória e Batalha naval, com níveis ligados à dificuldade.
+- Dois minijogos em Brincar, Memória e Batalha naval, com níveis ligados à dificuldade.
+- Lavagem de bolhas em Limpar, com velocidade conforme a dificuldade.
+- Resultados em faixas (ouro, prata, bronze e falha): nenhuma partida tira a ação de brincar.
+- Memória com espiada, dica e perdão de erros a cada 3 pares.
 - Temas claro e escuro, escolhidos no topo da tela.
 - Ações de alimentação, brincadeira e limpeza.
 - Indicadores de fome, alegria, limpeza e saúde.
@@ -45,7 +48,7 @@ Cada ovo guarda uma surpresa! Atualmente, existem dez criaturas que podem nascer
 
 1. Antes de chocar o ovo, escolha o nível de dificuldade.
 2. Choque o ovo e descubra seu Puff.
-3. Alimente, brinque e mantenha seu companheiro limpo. Ao tocar em Brincar, escolha entre Memória e Batalha naval. A ação só acontece se você vencer.
+3. Alimente, brinque e mantenha seu companheiro limpo. Ao tocar em Brincar, escolha entre Memória e Batalha naval. Ao tocar em Limpar, estoure as bolhas antes que escapem. Ao final, a faixa do resultado (ouro, prata, bronze ou falha) define quanto ele aproveita.
 4. Acompanhe seus indicadores e volte regularmente para cuidar dele.
 
 Se as necessidades forem negligenciadas, a saúde poderá diminuir até que a criatura não resista. Nesse caso, você poderá chocar um novo ovo.
@@ -118,8 +121,10 @@ JeMPuff/
 │   ├── regras.js         # regras do Puff (fome, alegria, saúde...)
 │   ├── desenho.js        # desenho SVG das criaturas
 │   ├── interface.js      # tela principal e reações
+│   ├── resultado.js      # faixas de resultado dos minijogos
 │   ├── memoria.js        # minijogo da memória
 │   ├── caca.js           # minijogo batalha naval
+│   ├── bolhas.js         # lavagem de bolhas (ação limpar)
 │   ├── minigames.js      # escolha e janela dos minijogos
 │   ├── tema.js           # tema claro e escuro
 │   ├── pwa.js            # instalação como app

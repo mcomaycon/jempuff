@@ -25,14 +25,14 @@ function avancar() {
   if (s.saude <= 0) { s.saude = 0; s.vivo = false; }
 }
 
-function acao(tipo) {
+function acao(tipo, intensidade = 1) {
   avancar();
   if (!estado.vivo) return;
   const s = estado;
   const e = (DIFICULDADES[s.dificuldade] || DIFICULDADES.normal).efeito;
   if (tipo === 'alimentar') { s.fome = clamp(s.fome + 40 * e); s.limpeza = clamp(s.limpeza - 5); }
-  if (tipo === 'brincar')   { s.alegria = clamp(s.alegria + 40 * e); s.fome = clamp(s.fome - 8); }
-  if (tipo === 'limpar')    { s.limpeza = clamp(s.limpeza + 60 * e); }
+  if (tipo === 'brincar')   { s.alegria = clamp(s.alegria + 40 * e * intensidade); s.fome = clamp(s.fome - 8 * intensidade); }
+  if (tipo === 'limpar')    { s.limpeza = clamp(s.limpeza + 60 * e * intensidade); }
   salvar();
   render();
   reagir({ alimentar: "comer", brincar: "brincar", limpar: "limpar" }[tipo]);
