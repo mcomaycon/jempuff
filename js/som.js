@@ -91,6 +91,18 @@ const SONS = {
   fruta_perdida: (c, t) => nota(c, t, 200, 100, 0.25, 'sine', 0.15),
   cesto: (c, t) => nota(c, t, 900, 900, 0.03, 'sine', 0.03),
   escapa: (c, t) => nota(c, t, 500, 300, 0.25, 'sine', 0.03),
+  // eclosão: estalos de casca acompanhando a rachadura, cada um um pouco mais forte
+  rachar: (c, t) => {
+    [0.05, 0.3, 0.55, 0.8, 1.05].forEach((d, i) => {
+      ruido(c, t + d, 0.05, 'highpass', 2500 + i * 300, 5000, 0.12 + i * 0.02);
+      nota(c, t + d, 900 - i * 80, 500 - i * 60, 0.05, 'triangle', 0.05);
+    });
+  },
+  // o bichinho aparece: arpejo ascendente com um brilho final
+  nascer: (c, t) => {
+    arpejo(c, t, [523, 659, 784, 1047, 1319], 0.07, 0.14);
+    nota(c, t + 0.35, 1568, 1568, 0.5, 'sine', 0.06);
+  },
   faixa_ouro: (c, t) => arpejo(c, t, [523, 659, 784, 1047], 0.12, 0.15),
   faixa_prata: (c, t) => arpejo(c, t, [523, 659, 784], 0.13, 0.14),
   faixa_bronze: (c, t) => arpejo(c, t, [523, 659], 0.15, 0.13),

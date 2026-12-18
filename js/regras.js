@@ -54,10 +54,11 @@ function chocar() {
   if (!b || b.disabled) return;
   b.disabled = true;
   b.textContent = 'Chocando...';
+  tocar('rachar');
   document.querySelectorAll('.opcao').forEach(x => { x.disabled = true; });
   const svg = $('palco').querySelector('svg');
   if (svg) svg.classList.add('chocando');
-  setTimeout(() => { estado = novoBicho(estado.dificuldade); salvar(); render(); reagir("nascer"); }, 1400);
+  setTimeout(() => { estado = novoBicho(estado.dificuldade); salvar(); render(); reagir("nascer"); tocar("nascer"); }, 1400);
 }
 
 function recomecar() {
