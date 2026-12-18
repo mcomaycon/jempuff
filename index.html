@@ -20,11 +20,16 @@
 <main class="wrap">
   <h1>JeMPuff</h1>
   <div class="menu">
-    <div class="tema" role="group" aria-label="Tema">
-      <button data-tema="light" aria-pressed="false">Claro</button>
-      <button data-tema="dark" aria-pressed="false">Escuro</button>
-    </div>
-    <button id="btn-som" class="secundario" aria-pressed="false">Som: ligado</button>
+    <button id="btn-tema" class="chave-tema" role="switch" aria-checked="false" aria-label="Tema escuro">
+      <span class="chave-trilho" aria-hidden="true"><span class="chave-bola">
+        <svg class="ic-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></g></svg>
+        <svg class="ic-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </span></span>
+    </button>
+    <button id="btn-som" class="botao-icone" role="switch" aria-checked="true" aria-label="Som">
+      <svg class="ic-som-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg class="ic-som-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </div>
   <section class="card">
     <div class="palco" id="palco"></div>

@@ -29,7 +29,7 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Sons em todas as ações dos minijogos (cartas, acertos, frutas, estouros e resultados) e na eclosão do ovo, com botão para silenciar no menu.
 - Resultados em faixas (ouro, prata, bronze e falha): nenhuma partida tira a ação de brincar.
 - Memória com espiada, dica e perdão de erros a cada 3 pares.
-- Temas claro e escuro, escolhidos no topo da tela.
+- Tema claro e escuro com interruptor no topo da tela, com transição animada.
 - Ações de alimentação, brincadeira e limpeza.
 - Indicadores de fome, alegria, limpeza e saúde.
 - Expressões e estados de humor dinâmicos.

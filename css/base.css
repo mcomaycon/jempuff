@@ -89,14 +89,31 @@ button:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
   .ovo.chocando .trinca{stroke-dashoffset:0}
 }
 
-/* seletor de tema */
-.tema{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:220px;margin:0 auto 14px}
 
-/* botões de tema, separados do seletor de dificuldade */
-.tema button{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;font-size:.9rem;padding:10px 6px}
-.tema button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 
 /* menu geral: tema e som */
-.menu{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
-.menu .tema{margin:0}
-#btn-som{width:220px;max-width:100%;margin-top:0}
+.menu{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+
+/* interruptor de tema */
+.chave-tema{width:auto;display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px;margin:0}
+.chave-tema:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
+.chave-trilho{position:relative;display:block;width:58px;height:32px;border-radius:999px;background:#f7b98f;transition:background-color .45s ease}
+.chave-tema[aria-checked="true"] .chave-trilho{background:#3d3360}
+.chave-bola{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.chave-tema[aria-checked="true"] .chave-bola{transform:translateX(26px)}
+.chave-bola svg{position:absolute;top:5px;left:5px;width:16px;height:16px;transition:opacity .4s ease,transform .5s ease}
+.chave-bola .ic-sol{color:#f59e0b}
+.chave-bola .ic-lua{color:#5b4bd6;opacity:0;transform:rotate(-90deg) scale(.4)}
+.chave-tema[aria-checked="true"] .ic-sol{opacity:0;transform:rotate(90deg) scale(.4)}
+.chave-tema[aria-checked="true"] .ic-lua{opacity:1;transform:none}
+/* troca circular da tela, saindo do interruptor */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:revelar-tema .6s ease-in-out both}
+@keyframes revelar-tema{from{clip-path:circle(0px at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+/* botão de som: só ícone, o estado aparece no desenho */
+.botao-icone{width:44px;height:44px;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.botao-icone svg{width:22px;height:22px;grid-area:1/1}
+.botao-icone:focus-visible{outline:2px solid var(--bar);outline-offset:3px}
+.botao-icone .ic-som-off{display:none}
+.botao-icone[aria-checked="false"] .ic-som-on{display:none}
+.botao-icone[aria-checked="false"] .ic-som-off{display:block}

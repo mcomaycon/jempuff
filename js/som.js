@@ -13,9 +13,7 @@ function carregarPreferenciaSom() {
 
 function atualizarBotaoSom() {
   const b = $('btn-som');
-  if (!b) return;
-  b.textContent = somLigado ? 'Som: ligado' : 'Som: desligado';
-  b.setAttribute('aria-pressed', String(!somLigado));
+  if (b) b.setAttribute('aria-checked', String(somLigado));
 }
 
 function alternarSom() {
