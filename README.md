@@ -104,6 +104,10 @@ Acesse `http://localhost:8000`.
 
 Não é necessário executar `npm install` ou realizar um build. Para testar o Service Worker, utilize localhost ou HTTPS, em vez de abrir o HTML diretamente pelo sistema de arquivos.
 
+## 🔗 Prévia ao compartilhar
+
+As tags `og:*` do `index.html` definem a prévia no WhatsApp e em outras redes. Se o site não estiver na raiz do domínio, ajuste `og:url`, `og:image` e `twitter:image` para o endereço completo. A imagem precisa ser absoluta (com `https://`).
+
 ## 📂 Estrutura do projeto
 
 ```text
