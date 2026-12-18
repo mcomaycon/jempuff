@@ -4,7 +4,8 @@ let estado;
 function novoBicho(dificuldade) {
   return {
     ovo: false, dificuldade, especie: Math.floor(Math.random() * ESPECIES.length), vivo: true,
-    idade: 0, fome: 80, alegria: 80, limpeza: 80, saude: 100, ultimo: Date.now()
+    idade: 0, fome: 80, alegria: 80, limpeza: 80, saude: 100, ultimo: Date.now(),
+    stats: { refeicoes: 0, brincadeiras: 0, limpezas: 0 }
   };
 }
 
@@ -22,7 +23,7 @@ function avancar() {
   s.limpeza = clamp(s.limpeza - dt * 0.12 * d.decaimento);
   const precisaCuidado = Math.min(s.fome, s.alegria, s.limpeza) < 20;
   s.saude = clamp(s.saude + (precisaCuidado ? -dt * 0.4 * d.dano : dt * 0.25 * d.recuperacao));
-  if (s.saude <= 0) { s.saude = 0; s.vivo = false; }
+  if (s.saude <= 0) { s.saude = 0; s.vivo = false; registrarPartida(); }
 }
 
 function acao(tipo, intensidade = 1) {
@@ -30,6 +31,8 @@ function acao(tipo, intensidade = 1) {
   if (!estado.vivo) return;
   const s = estado;
   const e = (DIFICULDADES[s.dificuldade] || DIFICULDADES.normal).efeito;
+  const contagem = { alimentar: 'refeicoes', brincar: 'brincadeiras', limpar: 'limpezas' }[tipo];
+  if (contagem && s.stats) s.stats[contagem]++;
   if (tipo === 'alimentar') { s.fome = clamp(s.fome + 40 * e * intensidade); s.limpeza = clamp(s.limpeza - 5 * intensidade); }
   if (tipo === 'brincar')   { s.alegria = clamp(s.alegria + 40 * e * intensidade); s.fome = clamp(s.fome - 8 * intensidade); }
   if (tipo === 'limpar')    { s.limpeza = clamp(s.limpeza + 60 * e * intensidade); }
@@ -37,6 +40,22 @@ function acao(tipo, intensidade = 1) {
   render();
   reagir({ alimentar: "comer", brincar: "brincar", limpar: "limpar" }[tipo]);
   particulas(tipo);
+}
+
+// Fase pela idade (em minutos). Não é salva: é recalculada a cada render.
+function faseDaIdade(idade) {
+  if (idade < LIMITES_FASE.filhote) return 'filhote';
+  if (idade < LIMITES_FASE.jovem) return 'jovem';
+  if (idade < LIMITES_FASE.adulto) return 'adulto';
+  return 'idoso';
+}
+
+// Ao partir, quem chegou a adulto entra na coleção com as estatísticas da vida.
+function registrarPartida() {
+  const s = estado;
+  if (s.idade < LIMITES_FASE.jovem) return;
+  s.colecao = s.colecao || [];
+  s.colecao.push({ especie: s.especie, fase: faseDaIdade(s.idade), idade: Math.floor(s.idade), stats: { ...s.stats }, data: Date.now() });
 }
 
 function humor() {
@@ -58,11 +77,12 @@ function chocar() {
   document.querySelectorAll('.opcao').forEach(x => { x.disabled = true; });
   const svg = $('palco').querySelector('svg');
   if (svg) svg.classList.add('chocando');
-  setTimeout(() => { estado = novoBicho(estado.dificuldade); salvar(); render(); reagir("nascer"); tocar("nascer"); }, 1400);
+  setTimeout(() => { const colecao = estado.colecao; estado = novoBicho(estado.dificuldade); estado.colecao = colecao; faseVista = null; salvar(); render(); reagir("nascer"); tocar("nascer"); }, 1400);
 }
 
 function recomecar() {
-  estado = { ovo: true, ultimo: Date.now(), dificuldade: estado.dificuldade };
+  estado = { ovo: true, ultimo: Date.now(), dificuldade: estado.dificuldade, colecao: estado.colecao || [] };
+  faseVista = null;
   salvar();
   render();
 }

@@ -42,25 +42,57 @@ function acessorio(tipo, cor) {
   return '';
 }
 
-function criatura(idx, h) {
-  const e = ESPECIES[idx], gid = 'g' + idx;
-  const bochechas = (h === 'normal' || h === 'feliz')
+// Visual de cada fase (prancha aprovada): proporção, olhos, acessórios e cor.
+const FASES_VISUAIS = {
+  filhote: { sx: 0.72, sy: 0.64, olho: 1.3, acc: false },
+  jovem:   { sx: 0.88, sy: 0.86, olho: 1, acc: true },
+  adulto:  { sx: 1, sy: 1, olho: 1, acc: true, brilho: true },
+  idoso:   { sx: 1.04, sy: 0.98, olho: 1, acc: true, cinza: 0.3, oculos: true, rugas: true }
+};
+
+function mistura(hexA, hexB, t) {
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const a = p(hexA), b = p(hexB);
+  return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
+// fase: filhote | jovem | adulto | idoso. partida: despedida (mesma base, com halo e estrelas).
+function criatura(idx, h, fase = 'adulto', partida = false) {
+  const e = ESPECIES[idx];
+  const f = FASES_VISUAIS[fase] || FASES_VISUAIS.adulto;
+  const cinza = partida ? 0.5 : (f.cinza || 0);
+  const cores = cinza ? e.cores.map(c => mistura(c, '#9a97a8', cinza)) : e.cores;
+  const expressao = partida ? 'feliz' : h;
+  const gid = `g${fase}${partida ? 'p' : ''}${idx}`;
+  const bochechas = (partida || h === 'normal' || h === 'feliz')
     ? '<ellipse cx="62" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".6"/><ellipse cx="138" cy="122" rx="9" ry="5" fill="#ff6b9a" opacity=".6"/>' : '';
-  const suor = h === 'faminto' ? '<path d="M160 70q8 12 0 18q-8-6 0-18z" fill="#7dd3fc"/>' : '';
-  return `<svg class="bicho ${h}" viewBox="0 0 200 200" role="img" aria-label="${e.nome}, ${HUMOR[h].rotulo}">
+  const suor = h === 'faminto' && !partida ? '<path d="M160 70q8 12 0 18q-8-6 0-18z" fill="#7dd3fc"/>' : '';
+  const brilho = f.brilho && !partida ? '<path d="M158 30L161 39L170 42L161 45L158 54L155 45L146 42L155 39Z" fill="#ffd166"/>' : '';
+  const halo = partida ? '<ellipse cx="100" cy="16" rx="34" ry="9" fill="none" stroke="#ffd166" stroke-width="4"/>' : '';
+  const estrelas = partida ? '<path d="M30 36L33 45L42 48L33 51L30 60L27 51L18 48L27 45Z" fill="#ffd166" opacity=".85"/><path d="M172 70L174 76L180 78L174 80L172 86L170 80L164 78L170 76Z" fill="#ffd166" opacity=".85"/><path d="M26 130L28 136L34 138L28 140L26 146L24 140L18 138L24 136Z" fill="#ffd166" opacity=".7"/>' : '';
+  const rugas = (partida || f.rugas) ? '<path d="M48 104q4 5 0 10M152 104q-4 5 0 10M100 150q-7 3 0 7" stroke="#2b1f2a" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>' : '';
+  const oculos = (partida || f.oculos) ? '<g fill="none" stroke="#2b1f2a" stroke-width="3" opacity=".85"><circle cx="78" cy="100" r="15"/><circle cx="122" cy="100" r="15"/><path d="M93 100h14"/></g>' : '';
+  return `<svg class="bicho ${partida ? 'partida' : h}" viewBox="0 0 200 200" role="img" aria-label="${e.nome}, ${partida ? 'despedida' : HUMOR[h].rotulo}"${partida ? ' style="opacity:.92"' : ''}>
 <defs>
-<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.cores[0]}"/><stop offset="1" stop-color="${e.cores[1]}"/></linearGradient>
-<pattern id="pontos-bicho" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.3" fill="#fff" opacity=".35"/><circle cx="10" cy="11" r="1" fill="#fff" opacity=".25"/></pattern>
+<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cores[0]}"/><stop offset="1" stop-color="${cores[1]}"/></linearGradient>
+<pattern id="pontos-${gid}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.3" fill="#fff" opacity=".35"/><circle cx="10" cy="11" r="1" fill="#fff" opacity=".25"/></pattern>
 </defs>
-<ellipse cx="100" cy="180" rx="48" ry="7" fill="rgba(0,0,0,.18)"/>
+<ellipse cx="100" cy="180" rx="${(48 * f.sx).toFixed(1)}" ry="7" fill="rgba(0,0,0,.18)"/>
+${halo}
 <g class="corpo">
-${acessorio(e.acc, e.cores[1])}
+<g transform="translate(100 180) scale(${f.sx} ${f.sy}) translate(-100 -180)">
+${f.acc ? acessorio(e.acc, e.cores[1]) : ''}
 <path d="${FORMAS[e.forma]}" fill="url(#${gid})"/>
-<path d="${FORMAS[e.forma]}" fill="url(#pontos-bicho)"/>
+<path d="${FORMAS[e.forma]}" fill="url(#pontos-${gid})"/>
 <ellipse cx="78" cy="66" rx="18" ry="9" transform="rotate(-25 78 66)" fill="#fff" opacity=".35"/>
+${rugas}
 ${bochechas}
-<g class="piscar">${olhos(h)}</g>
-${boca(h)}${suor}
+<g transform="translate(100 105) scale(${f.olho}) translate(-100 -105)"><g class="piscar">${olhos(expressao)}</g></g>
+${oculos}
+${boca(expressao)}
+${suor}
+</g>
+${brilho}${estrelas}
 </g>
 </svg>`;
 }

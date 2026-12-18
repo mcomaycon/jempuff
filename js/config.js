@@ -37,3 +37,6 @@ const DIFICULDADES = {
   normal:  { nome: 'Normal',  desc: 'Uma visita a cada 4 horas mantém ele bem.',   decaimento: 1,   efeito: 1,   recuperacao: 1,   dano: 1 },
   dificil: { nome: 'Difícil', desc: 'Ele precisa de você a cada 2 horas.',         decaimento: 2.2, efeito: 0.8, recuperacao: 0.5, dano: 2.5 }
 };
+
+// Idade (minutos) em que cada fase termina: filhote até 2 h, jovem até 12 h, adulto até 2 dias; depois, idoso.
+const LIMITES_FASE = { filhote: 120, jovem: 720, adulto: 2880 };

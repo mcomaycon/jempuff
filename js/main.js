@@ -1,6 +1,8 @@
 // ---------- inicialização ----------
 estado = carregar() || { ovo: true, ultimo: Date.now(), dificuldade: 'normal' };
 if (!DIFICULDADES[estado.dificuldade]) estado.dificuldade = 'normal';
+if (!estado.colecao) estado.colecao = [];
+if (!estado.stats) estado.stats = { refeicoes: 0, brincadeiras: 0, limpezas: 0 };
 avancar();
 render();
 setInterval(() => { avancar(); render(); }, 1000);

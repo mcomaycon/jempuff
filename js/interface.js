@@ -53,6 +53,13 @@ function rodape() {
 
 function montar(modo) {
   modoAtual = modo;
+  if (modo === 'partida') {
+    $('stats').innerHTML = '';
+    $('controles').innerHTML = `<button id="novo">Chocar um novo ovo</button><button id="ver-colecao" class="secundario">Ver coleção (${(estado.colecao || []).length})</button>`;
+    $('novo').onclick = recomecar;
+    $('ver-colecao').onclick = abrirColecao;
+    return;
+  }
   if (modo === 'ovo') {
     $('stats').innerHTML = '';
     $('controles').innerHTML = `<div class="dificuldades" role="group" aria-label="Dificuldade">${Object.keys(DIFICULDADES).map(k => `<button class="opcao" data-dif="${k}">${DIFICULDADES[k].nome}</button>`).join('')}</div><p class="descricao" id="dif-desc"></p><button id="chocar">Chocar ovo</button>`;
@@ -94,8 +101,19 @@ function atualizarBicho(h) {
   $('novo').hidden = s.vivo;
 }
 
+// Puff visto por último: quando a fase muda, o crescimento é mostrado e tocado.
+let faseVista = null;
+
+function desenharPartida() {
+  const s = estado;
+  const cresceu = s.idade >= LIMITES_FASE.jovem;
+  $('nome').textContent = cresceu ? 'Uma vida bem vivida' : 'Uma vida curta e cheia de carinho';
+  $('status').textContent = `${cresceu ? 'Seu Puff viveu muitos dias cheios de carinho.' : 'Seu Puff viveu pouco, mas cheio de carinho.'} Obrigado por cuidar dele até o fim!`;
+  $('stats').innerHTML = `<p class="resumo">${ESPECIES[s.especie].nome} viveu ${formatarIdade(s.idade)} · ${s.stats.refeicoes} refeições · ${s.stats.brincadeiras} brincadeiras · ${s.stats.limpezas} limpezas${cresceu ? '. Foi para a coleção.' : '.'}</p>`;
+}
+
 function render() {
-  const modo = estado.ovo ? 'ovo' : 'bicho';
+  const modo = estado.ovo ? 'ovo' : (estado.vivo ? 'bicho' : 'partida');
   if (modo !== modoAtual) montar(modo);
 
   if (modo === 'ovo') {
@@ -105,13 +123,23 @@ function render() {
       $('nome').textContent = 'Um ovo misterioso';
       $('status').textContent = 'Você não sabe qual Puff vai sair.';
     }
+  } else if (modo === 'partida') {
+    if (chaveAtual !== 'partida') {
+      chaveAtual = 'partida';
+      $('palco').innerHTML = criatura(estado.especie, 'feliz', faseDaIdade(estado.idade), true);
+      desenharPartida();
+    }
   } else {
     const h = humor();
-    const chave = `${estado.especie}-${h}`;
+    const fase = faseDaIdade(estado.idade);
+    const chave = `${estado.especie}-${h}-${fase}`;
     if (chave !== chaveAtual) {
+      const cresceu = faseVista && faseVista.especie === estado.especie && faseVista.fase !== fase;
       chaveAtual = chave;
-      $('palco').innerHTML = criatura(estado.especie, h);
+      $('palco').innerHTML = criatura(estado.especie, h, fase);
+      if (cresceu) { reagir('crescer'); tocar('crescer'); }
     }
+    faseVista = { especie: estado.especie, fase };
     atualizarBicho(h);
   }
   $('rodape').textContent = rodape();

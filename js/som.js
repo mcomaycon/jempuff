@@ -101,6 +101,7 @@ const SONS = {
     arpejo(c, t, [523, 659, 784, 1047, 1319], 0.07, 0.14);
     nota(c, t + 0.35, 1568, 1568, 0.5, 'sine', 0.06);
   },
+  crescer: (c, t) => arpejo(c, t, [392, 494, 587], 0.09, 0.12),
   faixa_ouro: (c, t) => arpejo(c, t, [523, 659, 784, 1047], 0.12, 0.15),
   faixa_prata: (c, t) => arpejo(c, t, [523, 659, 784], 0.13, 0.14),
   faixa_bronze: (c, t) => arpejo(c, t, [523, 659], 0.15, 0.13),

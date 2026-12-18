@@ -27,6 +27,8 @@ O jogo será disponibilizado gratuitamente pelo GitHub Pages.
 - Lavagem de bolhas em Limpar, com velocidade conforme a dificuldade.
 - Pescaria de frutas em Alimentar, com velocidade conforme a dificuldade.
 - Sons em todas as ações dos minijogos (cartas, acertos, frutas, estouros e resultados) e na eclosão do ovo, com botão para silenciar no menu.
+- Fases de crescimento: filhote, jovem, adulto e idoso, com a despedida ao partir.
+- Coleção de Puffs que chegaram a adultos, com as estatísticas de cada vida.
 - Resultados em faixas (ouro, prata, bronze e falha): nenhuma partida tira a ação de brincar.
 - Memória com espiada, dica e perdão de erros a cada 3 pares.
 - Tema claro e escuro com interruptor no topo da tela, com transição animada.
@@ -135,6 +137,7 @@ JeMPuff/
 │   ├── pescaria.js       # pescaria de frutas (ação alimentar)
 │   ├── minigames.js      # escolha e janela dos minijogos
 │   ├── tema.js           # tema claro e escuro
+│   ├── colecao.js        # coleção de Puffs que já cresceram
 │   ├── pwa.js            # instalação como app
 │   └── main.js           # inicialização
 ├── .gitignore
